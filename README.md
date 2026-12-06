@@ -33,23 +33,28 @@
 ## Ne bu depo
 
 `erlik-site`, [ERLİK](https://github.com/Memati8383/erlik) masaüstü panelinin tanıtım
-sitesidir. Tek HTML sayfası, dokuz bölüm, sıfır çatı: React, Tailwind, paket yöneticisi
+sitesidir. Tek HTML sayfası, on bölüm, sıfır çatı: React, Tailwind, paket yöneticisi
 ya da derleme adımı yok. Dosyalar olduğu gibi servis edilir.
 
 | # | Bölüm | Ne anlatır |
 |---:|---|---|
-| 01 | Nedir | Panelin ne olduğu, neyin üzerine kurulduğu, neyi çözmediği |
-| 02 | Özellikler | 14 modülün tek satırlık iş tanımı, numaralı dizin |
-| 03 | Kurulum | `build.bat`, MSVC gereksinimleri, beklenen çıktı |
-| 04 | Bağlantı | Sunucu adresi, LAN modu, parola ve oturum akışı |
-| 05 | Kullanım | İlk açılış, cihaz seçimi, günlük akış |
-| 06 | Komutlar | Komut tipleri ve argüman şablonları |
-| 07 | Sorun giderme | Belirti → neden → çözüm tablosu |
-| 08 | SSS | Açılır kapanır sorular |
-| 09 | Lisans ve iletişim | Kullanım sınırı, geliştirici, imza |
+| 01 | Tanıtım filmi | 64 saniyelik film, sahne şeridi ve kendi oynatıcısı |
+| 02 | Nedir | Panelin ne olduğu, neyin üzerine kurulduğu, neyi çözmediği |
+| 03 | Özellikler | 14 modülün tek satırlık iş tanımı, numaralı dizin |
+| 04 | Kurulum | `build.bat`, MSVC gereksinimleri, beklenen çıktı |
+| 05 | Bağlantı | Sunucu adresi, LAN modu, parola ve oturum akışı |
+| 06 | Kullanım | İlk açılış, cihaz seçimi, günlük akış |
+| 07 | Komutlar | Komut tipleri ve argüman şablonları |
+| 08 | Sorun giderme | Belirti → neden → çözüm tablosu |
+| 09 | SSS | Açılır kapanır sorular |
+| 10 | Lisans ve iletişim | Kullanım sınırı, geliştirici, imza |
 
 Metin, panelin kendi README'siyle aynı kaynaktan beslenir; sürüm, port ve bayrak
 bilgileri oradan gelir.
+
+Tanıtım filmi sayfanın üstünde gömülüdür: `01:04 · 1280 × 720 · 30 fps · H.264 + AAC · 5,0 MB`.
+Video `preload="none"` ile durur, ilk oynatmada indirilir; sahne şeridi sekiz kesime
+doğrudan atlar. Dosya ayrıca `assets/media/erlik-tanitim.mp4` altından indirilebilir.
 
 ---
 
@@ -90,10 +95,11 @@ görüntülerinin kendisi.
 
 ```text
 erlik-site/
-├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri   (~62 KB)
+├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri   (~70 KB)
 ├─ 404.html            "Bu sayfa dosyada yok" fişi + dither rakam        (~6.7 KB)
-├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı        (~45 KB)
+├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı        (~53 KB)
 ├─ main.js             mermaid, tema paleti, TOC, lens, SSS, canvas      (~42 KB)
+├─ film.js             tanıtım filmi oynatıcısı, sahne şeridi, kısayollar
 ├─ theme.js            açık/koyu tema uygulama, localStorage, anahtar    (~3.1 KB)
 ├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi        (~8.5 KB)
 ├─ _headers            Cloudflare için CSP ve güvenlik başlıkları
@@ -102,6 +108,7 @@ erlik-site/
    ├─ erlik-mark.png · og-cover.jpg
    ├─ fonts.css        @font-face tanımları
    ├─ fonts/           6 IBM Plex woff2 (Sans var, Mono 400/500)
+   ├─ media/           tanıtım filmi (MP4 + poster) ve 8 sahne küçük resmi
    ├─ shots/           20 WebP ekran görüntüsü
    └─ vendor/          mermaid.min.js (yerel, CDN yok)
 ```

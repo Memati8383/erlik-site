@@ -31,7 +31,7 @@
 <link rel="preload" href="assets/shots/02-dashboard.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts.css">
 <!-- v= sürümü: tarayıcı eski css/js'i önbellekten vermesin -->
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 <script src="theme.js?v=17"></script>
 <script type="application/ld+json">
 {
@@ -48,6 +48,18 @@
       "downloadUrl": "https://github.com/Memati8383/erlik/releases/latest",
       "license": "https://github.com/Memati8383/erlik/blob/main/LICENSE",
       "author": { "@type": "Person", "name": "ferit22901" }
+    },
+    {
+      "@type": "VideoObject",
+      "name": "ERLİK — bir dakikada komuta paneli",
+      "description": "ERLİK tanıtım filmi: açılış, komuta panosu, cihaz listesi, uzaktan kumanda, dosya ve konum, ajan paketleme, güvenlik ve denetim.",
+      "thumbnailUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim-poster.jpg",
+      "contentUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim.mp4",
+      "uploadDate": "2026-12-06",
+      "duration": "PT1M4S",
+      "width": 1280,
+      "height": 720,
+      "inLanguage": "tr"
     },
     {
       "@type": "FAQPage",
@@ -178,6 +190,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         İndir — ERLIK-1.0.0.exe
       </a>
+      <a class="btn" href="#tanitim">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        Tanıtım filmi · 1:04
+      </a>
       <a class="btn" href="#kurulum">Kurulum rehberi</a>
       <a class="btn" href="#baglanti">Bağlantı nasıl kurulur</a>
     </div>
@@ -194,9 +210,81 @@
   </figure>
 </section>
 
+<!-- ============ TANITIM FİLMİ ============ -->
+<section class="film" id="tanitim" aria-labelledby="tanitim-title">
+  <div class="film-head">
+    <p class="film-kicker">Tanıtım filmi · 01:04 · 1280 × 720 · 30 fps</p>
+    <h2 id="tanitim-title">Bir dakikada ERLİK</h2>
+    <p class="film-lede">Kurgu, gerçek panelden alınan kayıtlarla yapıldı; mockup yok. Aşağıdaki şeritten
+    istediğin sahneye atlayabilir, filmi kendi hızında izleyebilirsin. Dosya sayfa açılışında
+    indirilmez — oynatı bastığında yüklenir.</p>
+  </div>
+
+  <div class="reel" data-reel>
+    <div class="reel-head">
+      <span class="reel-code">ERLİK / TANITIM FİLMİ</span>
+      <span class="reel-meta">H.264 · AAC · 5,0 MB · 8 sahne</span>
+      <a class="reel-dl" href="assets/media/erlik-tanitim.mp4?v=3" download="erlik-tanitim.mp4">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
+        MP4 indir
+      </a>
+    </div>
+
+    <div class="reel-stage" data-reel-stage tabindex="0" role="group" aria-label="ERLİK tanıtım filmi oynatıcısı">
+      <video class="reel-video" controls preload="none" playsinline width="1280" height="720"
+             poster="assets/media/erlik-tanitim-poster.jpg?v=3" aria-label="ERLİK tanıtım filmi">
+        <source src="assets/media/erlik-tanitim.mp4?v=3" type="video/mp4">
+        Tarayıcın videoyu oynatamıyor. <a href="assets/media/erlik-tanitim.mp4?v=3" download="erlik-tanitim.mp4">MP4 dosyasını indir</a>.
+      </video>
+
+      <button class="reel-launch" type="button" data-reel-play>
+        <span class="reel-launch-ring" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </span>
+        <span class="reel-launch-label" data-reel-launch-label>Filmi başlat</span>
+        <span class="reel-launch-sub" data-reel-resume hidden>Kaldığın yerden: <b>0:00</b></span>
+      </button>
+
+      <div class="reel-chrome" data-reel-chrome>
+        <input class="reel-range" type="range" min="0" max="1000" value="0" step="1"
+               aria-label="Film konumu" data-reel-range>
+        <div class="reel-buttons">
+          <button class="reel-btn" type="button" data-reel-toggle aria-label="Oynat" aria-pressed="false">
+            <svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <span class="reel-time" data-reel-time>0:00 / 1:04</span>
+          <span class="reel-now" data-reel-now aria-live="off">01 · Açılış</span>
+          <span class="reel-spacer"></span>
+          <button class="reel-btn reel-text" type="button" data-reel-rate aria-label="Oynatma hızı: 1×, değiştirmek için bas">1×</button>
+          <button class="reel-btn" type="button" data-reel-mute aria-label="Sesi kapat" aria-pressed="false">
+            <svg class="i-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+            <svg class="i-vol-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 10 5 5M21 10l-5 5"/></svg>
+          </button>
+          <button class="reel-btn" type="button" data-reel-pip aria-label="Resim içinde resim" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="12" y="11" width="7" height="6"/></svg>
+          </button>
+          <button class="reel-btn" type="button" data-reel-full aria-label="Tam ekran">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="reel-strip" role="group" aria-label="Film sahneleri" data-reel-strip></div>
+
+    <p class="reel-hint">
+      <span>
+        <kbd>Space</kbd> oynat/durdur · <kbd>←</kbd><kbd>→</kbd> 5 sn · <kbd>M</kbd> ses · <kbd>F</kbd> tam ekran
+      </span>
+    </p>
+  </div>
+</section>
+
 <div class="layout">
   <aside class="toc">
     <div class="toc-title">İçindekiler</div>
+    <a href="#tanitim">Tanıtım filmi</a>
     <a href="#nedir">Nedir?</a>
     <a href="#ozellikler">Özellikler</a>
     <a href="#kurulum">Kurulum ve çalıştırma</a>
@@ -1029,6 +1117,7 @@ flowchart LR
   <img alt="">
 </div>
 
+<script src="film.js?v=2" defer></script>
 <script src="main.js?v=23"></script>
 </body>
 </html>
