@@ -25,7 +25,12 @@
 </p>
 
 <p align="center">
-  <img src="assets/og-cover.jpg" width="100%" alt="ERLİK komuta panosu — cihaz dağılımı ve son olaylar">
+  <a href="assets/media/erlik-tanitim.mp4" title="Tanıtım filmini oynat (MP4, 5,0 MB)">
+    <img src="assets/media/erlik-hero.gif" width="100%" alt="ERLİK tanıtım filmi — komuta panosu, cihaz dağılımı ve canlı olay akışı">
+  </a>
+  <br>
+  <sub><b>Filmden yedi saniyelik döngü</b> · tamamı <a href="assets/media/erlik-tanitim.mp4">01:04 · 5,0 MB</a> ·
+  sitede gömülü oynatıcı: <a href="https://memati8383.github.io/erlik-site/#tanitim">#tanitim</a></sub>
 </p>
 
 ---
@@ -56,7 +61,9 @@ Tanıtım filmi sayfanın üstünde gömülüdür: `01:04 · 1280 × 720 · 30 f
 Video `preload="none"` ile durur, ilk oynatmada indirilir; sahne şeridi sekiz kesime
 doğrudan atlar. Dosya ayrıca `assets/media/erlik-tanitim.mp4` altından indirilebilir.
 Kapağın kendisi de aynı filmden alınan 8 saniyelik sessiz bir döngüdür
-(`erlik-hero.mp4`, 272 KB); hareket azaltma tercihinde durur.
+(`erlik-hero.mp4`, 272 KB); hareket azaltma tercihinde durur. README'nin üstündeki
+görsel, aynı filmden alınan 7 saniyelik bir GIF döngüsüdür (`erlik-hero.gif`, 699 KB)
+ve tam MP4'e bağlantı verir.
 
 ---
 
@@ -110,7 +117,7 @@ erlik-site/
    ├─ erlik-mark.png · og-cover.jpg
    ├─ fonts.css        @font-face tanımları
    ├─ fonts/           6 IBM Plex woff2 (Sans var, Mono 400/500)
-   ├─ media/           tanıtım filmi (MP4 + poster) ve 8 sahne küçük resmi
+   ├─ media/           tanıtım filmi (MP4 + poster + GIF döngü) ve 8 sahne küçük resmi
    ├─ shots/           20 WebP ekran görüntüsü
    └─ vendor/          mermaid.min.js (yerel, CDN yok)
 ```
