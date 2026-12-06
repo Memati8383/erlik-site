@@ -55,6 +55,8 @@ bilgileri oradan gelir.
 Tanıtım filmi sayfanın üstünde gömülüdür: `01:04 · 1280 × 720 · 30 fps · H.264 + AAC · 5,0 MB`.
 Video `preload="none"` ile durur, ilk oynatmada indirilir; sahne şeridi sekiz kesime
 doğrudan atlar. Dosya ayrıca `assets/media/erlik-tanitim.mp4` altından indirilebilir.
+Kapağın kendisi de aynı filmden alınan 8 saniyelik sessiz bir döngüdür
+(`erlik-hero.mp4`, 272 KB); hareket azaltma tercihinde durur.
 
 ---
 

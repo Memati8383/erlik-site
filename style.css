@@ -804,6 +804,17 @@ figure.shot img {
   cursor: zoom-in;
 }
 
+figure.hero-shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--term);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+}
+
 figure.hero-shot figcaption,
 figure.shot figcaption {
   margin-top: 9px;

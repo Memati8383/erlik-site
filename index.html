@@ -31,7 +31,7 @@
 <link rel="preload" href="assets/shots/02-dashboard.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts.css">
 <!-- v= sürümü: tarayıcı eski css/js'i önbellekten vermesin -->
-<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="style.css?v=19">
 <script src="theme.js?v=17"></script>
 <script type="application/ld+json">
 {
@@ -205,8 +205,13 @@
     <div><dt>Diller</dt><dd>7 dil, varsayılan Türkçe</dd></div>
   </dl>
   <figure class="hero-shot">
-    <img loading="eager" fetchpriority="high" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp" alt="ERLİK komuta panosu">
-    <figcaption>Pano — dört sayaç, seçili cihazın son konumu ve canlı olay akışı.</figcaption>
+    <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata"
+           width="1280" height="720" poster="assets/media/erlik-hero-poster.jpg?v=1"
+           aria-label="ERLİK komuta panosu — tanıtım filminden döngü">
+      <source src="assets/media/erlik-hero.mp4?v=1" type="video/mp4">
+      <img loading="eager" fetchpriority="high" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp" alt="ERLİK komuta panosu">
+    </video>
+    <figcaption>Pano — tanıtım filminden kısa döngü; sayaçlar, son konum ve canlı olay akışı.</figcaption>
   </figure>
 </section>
 
@@ -1117,7 +1122,7 @@ flowchart LR
   <img alt="">
 </div>
 
-<script src="film.js?v=2" defer></script>
+<script src="film.js?v=3" defer></script>
 <script src="main.js?v=23"></script>
 </body>
 </html>

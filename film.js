@@ -9,6 +9,13 @@
 (function () {
   "use strict";
 
+  /* Kapaktaki döngü, hareket azaltma tercihine saygı duyar. */
+  var heroVideo = document.querySelector("[data-hero-video]");
+  if (heroVideo && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroVideo.removeAttribute("autoplay");
+    heroVideo.pause();
+  }
+
   var reel = document.querySelector("[data-reel]");
   if (!reel) return;
 
