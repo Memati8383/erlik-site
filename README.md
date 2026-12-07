@@ -27,7 +27,7 @@
     <img src="assets/media/erlik-tanitim-poster.jpg" width="100%" alt="ERLİK tanıtım filmi — komuta panosu, cihaz dağılımı ve canlı olay akışı">
   </a>
   <br>
-  <sub><b>Filmden yedi saniyelik döngü</b> · tamamı <a href="assets/media/erlik-tanitim.mp4">01:04 · 5,0 MB</a> ·
+  <sub><b>Tanıtım filmi posteri</b> · tamamı <a href="assets/media/erlik-tanitim.mp4">01:04 · 5,0 MB</a> ·
   sitede gömülü oynatıcı: <a href="https://memati8383.github.io/erlik-site/#tanitim">#tanitim</a></sub>
 </p>
 
@@ -36,8 +36,8 @@
 ## Ne bu depo
 
 `erlik-site`, [ERLİK](https://github.com/Memati8383/erlik) masaüstü panelinin tanıtım
-sitesidir. Tek HTML sayfası, on bölüm, sıfır çatı: React, Tailwind, paket yöneticisi
-ya da derleme adımı yok. Dosyalar olduğu gibi servis edilir.
+sitesidir. Tek HTML tanıtım sayfası ve iki hukuki belge; sıfır çatı: React, Tailwind,
+paket yöneticisi ya da derleme adımı yok. Dosyalar olduğu gibi servis edilir.
 
 | # | Bölüm | Ne anlatır |
 |---:|---|---|
