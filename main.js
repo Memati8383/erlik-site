@@ -48,6 +48,13 @@
 
   /* ---------- mobil menü ---------- */
   var mobileNav = document.querySelector(".mobile-nav");
+  var mobileToc = document.querySelector(".mobile-toc");
+
+  if (mobileToc) {
+    mobileToc.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { mobileToc.open = false; });
+    });
+  }
 
   if (mobileNav) {
     mobileNav.querySelectorAll(".menu a").forEach(function (a) {
@@ -137,6 +144,11 @@
   function open(trigger) {
     if (!box || !boxImg) return;
     lastTrigger = trigger;
+    var isDiagram = trigger.classList.contains("diagram-art");
+    box.setAttribute(
+      "aria-label",
+      isDiagram ? "Diyagram önizlemesi" : "Ekran görüntüsü önizlemesi"
+    );
     boxImg.src = trigger.currentSrc || trigger.src;
     boxImg.alt = trigger.alt || "";
     box.hidden = false;
@@ -156,10 +168,14 @@
     if (lastTrigger) lastTrigger.focus();
   }
 
-  document.querySelectorAll("figure.shot img").forEach(function (img) {
+  document.querySelectorAll("figure.shot img, figure.diagram img.diagram-art").forEach(function (img) {
     img.tabIndex = 0;
     img.setAttribute("role", "button");
-    img.setAttribute("aria-label", "Ekran görüntüsünü büyüt: " + (img.alt || ""));
+    var isDiagram = img.classList.contains("diagram-art");
+    img.setAttribute(
+      "aria-label",
+      (isDiagram ? "Diyagramı büyüt: " : "Ekran görüntüsünü büyüt: ") + (img.alt || "")
+    );
 
     img.addEventListener("click", function () { open(img); });
     img.addEventListener("keydown", function (e) {
@@ -349,18 +365,26 @@
 
       if (scrollable) {
         if (el.tabIndex !== 0) el.tabIndex = 0;
-        el.setAttribute("role", "group");
+        /* figure kendi rolünü taşır; diğer kaplar adlandırılmış bölge olur */
+        if (el.tagName !== "FIGURE") el.setAttribute("role", "region");
+        else if (el.getAttribute("role") === "group") el.removeAttribute("role");
         if (!el.getAttribute("aria-label")) {
           var cap = el.querySelector("figcaption");
           el.setAttribute(
             "aria-label",
             cap ? cap.textContent.trim() : "Yatay kaydırılabilir içerik"
           );
+          el.setAttribute("data-scroll-label", "1");
         }
-      } else if (el.getAttribute("role") === "group") {
+      } else {
         el.removeAttribute("tabindex");
-        el.removeAttribute("role");
-        el.removeAttribute("aria-label");
+        if (el.getAttribute("role") === "region" || el.getAttribute("role") === "group") {
+          el.removeAttribute("role");
+        }
+        if (el.getAttribute("data-scroll-label")) {
+          el.removeAttribute("aria-label");
+          el.removeAttribute("data-scroll-label");
+        }
       }
     });
   }

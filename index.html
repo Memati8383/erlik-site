@@ -28,10 +28,12 @@
 <meta name="twitter:image" content="https://erlik-panel.erlik-menu.workers.dev/assets/og-cover.jpg?v=2">
 <link rel="icon" href="assets/erlik-mark.png">
 <meta name="theme-color" content="#e9ebe5">
-<link rel="preload" href="assets/media/erlik-hero-poster.jpg?v=1" as="image" type="image/jpeg" fetchpriority="high">
-<link rel="stylesheet" href="assets/fonts.css">
+<link rel="preload" href="assets/media/erlik-hero-poster.webp?v=1" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts.css?v=1">
 <!-- v= sürümü: tarayıcı eski css/js'i önbellekten vermesin -->
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 <script src="theme.js?v=17"></script>
 <script type="application/ld+json">
 {
@@ -53,7 +55,7 @@
       "@type": "VideoObject",
       "name": "ERLİK — bir dakikada komuta paneli",
       "description": "ERLİK tanıtım filmi: açılış, komuta panosu, cihaz listesi, uzaktan kumanda, dosya ve konum, ajan paketleme, güvenlik ve denetim.",
-      "thumbnailUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim-poster.jpg",
+      "thumbnailUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim-poster.webp",
       "contentUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim.mp4",
       "uploadDate": "2026-12-06",
       "duration": "PT1M4S",
@@ -151,7 +153,7 @@
         <a href="#sss">SSS</a>
       </nav>
     </details>
-    <button class="search-trigger" type="button" data-cmdk-open aria-haspopup="dialog" aria-controls="cmdk" aria-expanded="false" aria-label="Belgede ara (Ctrl+K)">
+    <button class="search-trigger" type="button" data-cmdk-open aria-haspopup="dialog" aria-controls="cmdk" aria-expanded="false" aria-label="Ara (Ctrl K)">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
       <span class="search-trigger__label">Ara</span>
       <kbd>Ctrl K</kbd>
@@ -215,7 +217,7 @@
   <figure class="hero-shot">
     <div class="hero-media">
       <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata"
-             width="1280" height="720" poster="assets/media/erlik-hero-poster.jpg?v=1"
+             width="1280" height="720" poster="assets/media/erlik-hero-poster.webp?v=1"
              aria-label="ERLİK komuta panosu — tanıtım filminden döngü">
         <source src="assets/media/erlik-hero.mp4?v=1" type="video/mp4">
         <img loading="eager" fetchpriority="high" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp?v=2" alt="ERLİK komuta panosu">
@@ -252,7 +254,7 @@
 
     <div class="reel-stage" data-reel-stage tabindex="0" role="group" aria-label="ERLİK tanıtım filmi oynatıcısı">
       <video class="reel-video" controls preload="none" playsinline width="1280" height="720"
-             poster="assets/media/erlik-tanitim-poster.jpg?v=3" aria-label="ERLİK tanıtım filmi">
+             poster="assets/media/erlik-tanitim-poster.webp?v=3" aria-label="ERLİK tanıtım filmi">
         <source src="assets/media/erlik-tanitim.mp4?v=3" type="video/mp4">
         <track kind="captions" src="assets/media/erlik-tanitim.tr.vtt?v=1" srclang="tr" label="Türkçe sahne açıklamaları">
         Tarayıcın videoyu oynatamıyor. <a href="assets/media/erlik-tanitim.mp4?v=3" download="erlik-tanitim.mp4">MP4 dosyasını indir</a>.
@@ -306,6 +308,27 @@
 </section>
 
 <div class="layout">
+  <details class="mobile-toc">
+    <summary>İçindekiler <span>16 bölüm</span></summary>
+    <nav aria-label="Sayfa içi gezinme">
+      <a href="#tanitim">Tanıtım filmi</a>
+      <a href="#nedir">Nedir?</a>
+      <a href="#ozellikler">Özellikler</a>
+      <a href="#kurulum">Kurulum ve çalıştırma</a>
+      <a href="#baglanti">Bağlantı kurma</a>
+      <a href="#kullanim">Kullanım</a>
+      <a class="sub" href="#pano">Pano</a>
+      <a class="sub" href="#cihazlar">Cihazlar</a>
+      <a class="sub" href="#detay">Cihaz detayı</a>
+      <a class="sub" href="#apk">APK üretimi</a>
+      <a class="sub" href="#tunel">Genel erişim</a>
+      <a href="#komutlar">Komut kataloğu</a>
+      <a href="#sorun">Sorun giderme</a>
+      <a href="#sss">SSS</a>
+      <a href="#beyan">Beyan</a>
+      <a href="#lisans">Lisans</a>
+    </nav>
+  </details>
   <aside class="toc">
     <div class="toc-title">İçindekiler</div>
     <a href="#tanitim">Tanıtım filmi</a>
@@ -366,7 +389,7 @@
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/01-light.svg" width="1060" height="337" style="max-width:1060px" alt="Bileşenler ve veri yolları: Windows iş istasyonunda panel ve erlikd, genel ağda cloudflared tüneli, Android cihazda ajan." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/01-dark.svg" width="1060" height="337" style="max-width:1060px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/01-dark.svg" width="1060" height="337" style="max-width:1060px" alt="Bileşenler ve veri yolları: Windows iş istasyonunda panel ve erlikd, genel ağda cloudflared tüneli, Android cihazda ajan." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 1 — Bileşenler ve veri yolları. Panel hiçbir zaman cihazla doğrudan konuşmaz.</figcaption>
     </figure>
@@ -471,7 +494,7 @@
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/02-light.svg" width="613" height="1213" style="max-width:613px" alt="Sıfırdan kullanılabilir panele kadar kurulum akışı." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/02-dark.svg" width="613" height="1213" style="max-width:613px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/02-dark.svg" width="613" height="1213" style="max-width:613px" alt="Sıfırdan kullanılabilir panele kadar kurulum akışı." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 2 — Sıfırdan kullanılabilir panele kadar yol.</figcaption>
     </figure>
@@ -568,7 +591,7 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/03-light.svg" width="860" height="805" style="max-width:860px" alt="Oturum açma ve ajan kaydı sırası: panel, sunucu ve ajan arasındaki iletiler." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/03-dark.svg" width="860" height="805" style="max-width:860px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/03-dark.svg" width="860" height="805" style="max-width:860px" alt="Oturum açma ve ajan kaydı sırası: panel, sunucu ve ajan arasındaki iletiler." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 3 — Oturum açma ve ajan kaydı. Panel ile ajan birbirini hiç görmez.</figcaption>
     </figure>
@@ -711,7 +734,7 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/04-light.svg" width="261" height="1209" style="max-width:261px" alt="APK üretim hattı: keystore, manifest ve binder adımları." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/04-dark.svg" width="261" height="1209" style="max-width:261px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/04-dark.svg" width="261" height="1209" style="max-width:261px" alt="APK üretim hattı: keystore, manifest ve binder adımları." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 4 — APK üretim hattı.</figcaption>
     </figure>
@@ -732,7 +755,7 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/05-light.svg" width="1139" height="263" style="max-width:1139px" alt="Tünel ve keşif belgesi akışı." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/05-dark.svg" width="1139" height="263" style="max-width:1139px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/05-dark.svg" width="1139" height="263" style="max-width:1139px" alt="Tünel ve keşif belgesi akışı." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 5 — Tünel ve keşif belgesi.</figcaption>
     </figure>
@@ -819,7 +842,7 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
     <figure class="diagram">
       <div class="diagram-art-set">
         <img class="diagram-art diagram-art--light" src="assets/diagrams/06-light.svg" width="1793" height="86" style="max-width:1793px" alt="Komut yolu: panelden sunucuya, sunucudan ajana komut aktarımı ve durum dönüşü." loading="lazy" decoding="async">
-        <img class="diagram-art diagram-art--dark" src="assets/diagrams/06-dark.svg" width="1793" height="86" style="max-width:1793px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/06-dark.svg" width="1793" height="86" style="max-width:1793px" alt="Komut yolu: panelden sunucuya, sunucudan ajana komut aktarımı ve durum dönüşü." loading="lazy" decoding="async">
       </div>
       <figcaption>Şekil 6 — Komut yolu. Durum adları sunucudan gelir, panel yorumlamaz.</figcaption>
     </figure>
@@ -1092,6 +1115,9 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
         <div class="colophon-row colophon-row--hash"><dt>SHA-256</dt><dd><code>140142664224c4707e703cc4d299ea9d675410b1ad1411ecc3dcc1f4ffcc30e5</code></dd></div>
         <div class="colophon-row"><dt>Depo</dt><dd><a href="https://github.com/Memati8383/erlik">github.com/Memati8383/erlik</a></dd></div>
       </dl>
+
+      <p class="colophon-verify">Dosyayı indirdikten sonra doğrula:
+      <code>certutil -hashfile ERLIK-1.0.0.exe SHA256</code></p>
     </div>
 
     <div class="colophon-sign">
@@ -1148,6 +1174,6 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
 
 <script src="search.js?v=5" defer></script>
 <script src="film.js?v=5" defer></script>
-<script src="main.js?v=25"></script>
+<script src="main.js?v=26" defer></script>
 </body>
 </html>
