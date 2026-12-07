@@ -1,12 +1,11 @@
 /* ERLİK — tanıtım sitesi
    Yön: basılı operatör dosyası. Koyu panelin (ERLIK.exe) karşısında kâğıt bir
    teknik el kitabı durur: soğuk çizim kâğıdı, mürekkep çizgiler, sıkı başlık
-   tipografisi, ekran görüntüleri ise kâğıda monte edilmiş koyu plakalar.
-   Gradyan, cam efekti, yuvarlak kart seti ve parıltı yok; vurgu tek renk.
+   tipografisi, ekran görüntüleri kâğıda monte edilmiş koyu plakalar.
+   Gradyan, cam, yuvarlak kart seti ve parıltı yok; vurgu tek renk.
 
-   Tipografi: IBM Plex Sans (gövde ve 600 ağırlıkta başlık),
-   IBM Plex Mono (veri, kod, şekil altı yazıları). Hepsi yerel.
-   Erişilebilirlik: görünür odak, 4.5:1 metin kontrastı, reduced-motion. */
+   Tipografi: IBM Plex Sans (gövde, 600 başlık) ve IBM Plex Mono (veri, kod).
+   Hepsi yerel. Erişilebilirlik: görünür odak, 4.5:1 kontrast, reduced-motion. */
 
 :root {
   /* kâğıt ve mürekkep */
@@ -104,8 +103,8 @@
 }
 
 /* tema değişimi tek karede: yalnızca geçişi olan birkaç bileşen susturulur.
-   Evrensel (*) kural koca belgede tüm ağacı yeniden stillendirdiği için
-   geçiş anında takılmaya yol açıyordu. Anahtarın kendi animasyonu hariç. */
+   Evrensel (*) kural koca belgede tüm ağacı yeniden stillendirdiği için geçiş
+   anında takılmaya yol açıyordu. Anahtarın kendi animasyonu hariç. */
 html.theme-switching .skip-link,
 html.theme-switching .btn,
 html.theme-switching .lens,
@@ -142,10 +141,10 @@ body {
      Yatay taşma zaten yok; diyagramlar kendi kabında kaydırılır. */
 }
 
-/* ---------- sayfa dokusu ----------
+/* ---- sayfa dokusu ----
    Kâğıt düz kalmıyor: noktalı kâğıt (26 px aralık, her beşte bir koyu nokta),
-   üstünde kâğıt lifi gürültüsü ve en altta mürekkep tozu. Hiçbiri metnin
-   önüne geçmez (z-index -1, pointer-events yok, baskıda kapalı). */
+   üstünde kâğıt lifi gürültüsü, en altta mürekkep tozu. Hiçbiri metnin önüne
+   geçmez (z-index -1, pointer-events yok, baskıda kapalı). */
 
 .page-texture {
   position: fixed;
@@ -232,10 +231,10 @@ pre {
 
 pre code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
 
-/* ---------- terminal plakası ----------
-   Fikir 21st.dev "Terminal" (Dillion Verma / Magic UI, MIT): pencere çubuğu,
-   üç nokta, mono başlık. Burada renkli trafik ışığı yerine tek renkli üç
-   nokta var; sağda kopyalama, sonda yanıp sönen blok imleç. */
+/* ---- terminal plakası ----
+   Fikir: 21st.dev "Terminal" (Dillion Verma / Magic UI, MIT) — pencere çubuğu,
+   üç nokta, mono başlık. Burada renkli trafik ışığı yerine tek renkli üç nokta
+   var; sağda kopyalama, sonda yanıp sönen blok imleç. */
 
 .term {
   margin: 0 0 18px;
@@ -450,7 +449,7 @@ kbd {
 
 .header-github:hover { background: var(--ink); color: var(--paper); }
 
-/* ---------- tema anahtarı: gündüz/gece manzarası ----------
+/* ---- tema anahtarı: gündüz/gece manzarası ----
    Boyut font-size ile ölçeklenir (--toggle-size), transform ile değil. */
 
 .theme-switch {
@@ -910,10 +909,10 @@ figure.shot.shot-inline { margin: 0 0 20px; }
 
 figure.shot img:focus-visible { outline-offset: 3px; }
 
-/* ---------- büyüteç ----------
-   21st.dev'deki Lens bileşeninden uyarlandı (Manu Arora / Aceternity UI, MIT):
-   plakanın üzerinde gezen yuvarlak cam, altındaki pikselleri büyütür.
-   Yalnızca fareli cihazlarda çalışır; tıklamayı engellemez. */
+/* ---- büyüteç ----
+   21st.dev "Lens" (Manu Arora / Aceternity UI, MIT) uyarlaması: plakanın
+   üzerinde gezen yuvarlak cam altındaki pikselleri büyütür. Yalnızca fareli
+   cihazlarda çalışır; tıklamayı engellemez. */
 
 .lens {
   position: absolute;
@@ -1162,12 +1161,12 @@ main p a:hover, main li a:hover, main td a:hover, .note a:hover, details p a:hov
 
 .card p { margin: 0; font-size: 14.5px; color: var(--ink-2); max-width: 46ch; }
 
-/* ---------- özellikler: on dört modül ----------
-   Fikir 21st.dev "Feature Section with hover effects" (Manu Arora / Aceternity,
-   MIT): kartlar imlece tepki veriyor. Burada parıltı yok; kartın içinde imleci
+/* ---- özellikler: on dört modül ----
+   Fikir: 21st.dev "Feature Section with hover effects" (Manu Arora / Aceternity,
+   MIT) — kartlar imlece tepki veriyor. Burada parıltı yok; kartın içinde imleci
    izleyen soluk bir mühür mürekkebi lambası yanıyor, kenar mühür rengine
-   dönüyor, kart 2 px kalkıp sert bir gölge bırakıyor. Numara, mono bir çizgi
-   üzerinde — kartlar bir teknik dosyanın madde fişleri gibi okunsun. */
+   dönüyor, kart 2 px kalkıp sert bir gölge bırakıyor. Numara mono bir çizgi
+   üzerinde; kartlar teknik dosyanın madde fişleri gibi okunsun. */
 
 .modules {
   display: grid;
@@ -1454,10 +1453,10 @@ td strong { color: var(--ink); }
   word-break: break-word;
 }
 
-/* ---------- SSS: sohbet akışı ----------
-   21st.dev'deki FAQ Chat Accordion'un (Anshuman, MIT) fikri: soru bir mesaj,
-   yanıt aynı iplikte girintili bir karşılık. Kâğıt-mürekkep diline çevrildi:
-   kabarcık yerine 2px köşeli çerçeve, avatar yerine mono harf kutusu. */
+/* ---- SSS: sohbet akışı ----
+   21st.dev "FAQ Chat Accordion" (Anshuman, MIT) fikri: soru bir mesaj, yanıt
+   aynı iplikte girintili karşılık. Kâğıt-mürekkep diline çevrildi: kabarcık
+   yerine 2px köşeli çerçeve, avatar yerine mono harf kutusu. */
 
 .faq { max-width: 76ch; }
 
@@ -1543,8 +1542,8 @@ td strong { color: var(--ink); }
 
 .faq-reply p { margin: 0; padding: 0; color: var(--ink-2); font-size: 15px; }
 
-/* ---------- beyan: kaydırmayla mürekkeplenen kapanış ----------
-   Fikir 21st.dev "Scroll Fill Headline" (Sajad, MIT): başlık kaydırdıkça
+/* ---- beyan: kaydırmayla mürekkeplenen kapanış ----
+   Fikir: 21st.dev "Scroll Fill Headline" (Sajad, MIT) — başlık kaydırdıkça
    soldan sağa doluyor. Burada uçuşan nesne ve parıltı yok; kâğıda bantlanmış
    tek bir ekran görüntüsü, satırlar mürekkebe dönerken hafifçe sürükleniyor.
    Dolum oranı JS'ten gelir; JS yoksa metin tam mürekkeptir. */
@@ -1745,11 +1744,11 @@ td strong { color: var(--ink); }
   .statement-card { rotate: 0deg; translate: 0; box-shadow: none; }
 }
 
-/* ---------- lisans künyesi ----------
-   Fikir 21st.dev "Large Name Footer" (Arihant jain, MIT) ve "Footer with Big
-   Wordmark" (Vilqor) bileşenlerinden: sayfayı dev bir imza kapatır. Burada
-   kâğıt dosya diline çevrildi: solda lisans notu, sağda künye satırları,
-   altta konturla çizilmiş kelime markası. */
+/* ---- lisans künyesi ----
+   Fikir: 21st.dev "Large Name Footer" (Arihant jain, MIT) ve "Footer with Big
+   Wordmark" (Vilqor) — sayfayı dev bir imza kapatır. Kâğıt dosya diline
+   çevrildi: solda lisans notu, sağda künye satırları, altta konturla çizilmiş
+   kelime markası. */
 
 .colophon {
   display: grid;
@@ -1940,9 +1939,9 @@ td strong { color: var(--ink); }
 .colophon-row dd a:hover { color: var(--stamp); border-bottom-color: var(--stamp); }
 .colophon-row:hover dt { color: var(--ink-2); }
 
-/* kapanış imzası: kontur mürekkep, üzerine gelince dolar.
-   Yazı, kendi kutusunun genişliğine göre ölçeklenir (container query) — böylece
-   kelime markası hangi ekran genişliğinde olursa olsun sütunun içinde kalır. */
+/* kapanış imzası: kontur mürekkep, üzerine gelince dolar. Yazı kendi kutusunun
+   genişliğine göre ölçeklenir (container query); kelime markası hangi ekran
+   genişliğinde olursa olsun sütunun içinde kalır. */
 .colophon-sign {
   margin-top: 44px;
   padding-top: 16px;
@@ -2097,7 +2096,7 @@ body.lb-open { overflow: hidden; }
 
 .lightbox-close:hover { background: rgba(233, 235, 229, 0.14); }
 
-/* ---------- hareket: mürekkep kâğıda basılıyor ----------
+/* ---- hareket: mürekkep kâğıda basılıyor ----
    Tek açılış sahnesi (kapak) + belgeyi kaydırdıkça çizilen bölüm kuralları.
    Kartlar, satırlar ve listeler hareket etmez; motion yalnızca anlam taşıdığı
    yerde var. Tümü reduced-motion tercihinde tamamen kapanır. */
@@ -2198,8 +2197,8 @@ body.lb-open { overflow: hidden; }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Üst gezinme 7 başlık taşıyor; 1000 px altında tek satıra sığmayıp
-   iki satıra kırılıyordu. Bu eşikte menü düğmeye devredilir. */
+/* Üst gezinme 7 başlık taşıyor; 1000 px altında tek satıra sığmayıp iki
+   satıra kırılıyordu. Bu eşikte menü düğmeye devredilir. */
 @media (max-width: 1000px) {
   .top-nav { display: none; }
   .mobile-nav { display: block; }
@@ -2338,9 +2337,9 @@ body.lb-open { overflow: hidden; }
   .lens { display: none; }
 }
 
-/* ---------- Ctrl+K belge dizini ----------
-   Panelin kendi komut paletinin kâğıt üzerindeki karşılığı. Aynı dil:
-   ince mürekkep çizgileri, kare köşe, mono etiketler; cam efekti yok. */
+/* ---- Ctrl+K belge dizini ----
+   Panelin komut paletinin kâğıt üzerindeki karşılığı. Aynı dil: ince mürekkep
+   çizgileri, kare köşe, mono etiketler; cam efekti yok. */
 
 .search-trigger {
   display: inline-flex;
@@ -2582,12 +2581,12 @@ html.cmdk-open { overflow: hidden; }
   .cmdk { display: none !important; }
 }
 
-/* ---------- tanıtım filmi ----------
+/* ---- tanıtım filmi ----
    Kâğıt sayfadaki koyu plaka: film şeridi düzeninde bir oynatıcı. Video
    preload="none" ile gelir, dosya ilk oynatmada iner. Taşıma çubuğu ve sahne
    şeridi siteye ait; şerit filmin sekiz kesimini ilk kareleriyle listeler ve
-   doğrudan oraya atlar. Renkler kâğıt temasından değil, plakanın kendi
-   karanlığından gelir: video her iki temada da aynı okunur. */
+   doğrudan oraya atlar. Renkler kâğıt temasından değil plakanın kendi
+   karanlığından gelir; video her iki temada aynı okunur. */
 
 .film {
   max-width: var(--maxw);

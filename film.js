@@ -1,15 +1,15 @@
 /* ERLİK sitesi — tanıtım filmi oynatıcısı.
 
-   Tarayıcının kendi denetimleri kapatılır; taşıma çubuğu, sahne şeridi ve
-   klavye kısayolları siteye aittir. Video `preload="none"` ile gelir: 5,0 MB
-   dosya sayfa açılışında değil, ilk oynatma isteğinde indirilir. İzleme
-   konumu localStorage'da tutulur, yarım kalan film "kaldığın yerden" düğmesiyle
-   sürer. Bağımlılık yok. */
+   Tarayıcı denetimleri kapalı; taşıma çubuğu, sahne şeridi ve klavye
+   kısayolları siteye aittir. Video `preload="none"` ile gelir: 5,0 MB dosya
+   açılışta değil, ilk oynatma isteğinde indirilir. İzleme konumu
+   localStorage'da tutulur; yarım kalan film "kaldığın yerden" düğmesiyle sürer.
+   Bağımlılık yok. */
 
 (function () {
   "use strict";
 
-  /* Kapaktaki döngü, hareket azaltma tercihine saygı duyar. Döngü sesli
+  /* Kapaktaki döngü hareket azaltma tercihine saygı duyar. Döngü sesli
      değildir; kullanıcı isterse düğmeyle durdurup yeniden başlatabilir. */
   var heroVideo = document.querySelector("[data-hero-video]");
   var heroToggle = document.querySelector("[data-hero-toggle]");
@@ -90,7 +90,7 @@
   var idleTimer = 0;
   var lastStore = -1;
 
-  /* ---------- altyazı ---------- */
+  /* ---- altyazı */
 
   var ccBtn = reel.querySelector("[data-reel-cc]");
   var capBox = reel.querySelector("[data-reel-captions]");
@@ -161,7 +161,7 @@
     } catch (e) { return 0; }
   }
 
-  /* ---------- sahne şeridi ---------- */
+  /* ---- sahne şeridi */
 
   chapters.forEach(function (ch, i) {
     if (!strip) return;
@@ -232,7 +232,7 @@
     }
   }
 
-  /* ---------- durum ---------- */
+  /* ---- durum */
 
   function sync() {
     var dur = duration();
@@ -264,7 +264,7 @@
     else video.pause();
   }
 
-  /* ---------- oynatıcı durumu ---------- */
+  /* ---- oynatıcı durumu */
 
   video.removeAttribute("controls");
   video.controls = false;
@@ -405,7 +405,7 @@
     muteBtn.setAttribute("aria-label", video.muted ? "Sesi aç" : "Sesi kapat");
   });
 
-  /* ---------- şerit görünürlüğü ---------- */
+  /* ---- şerit görünürlüğü */
 
   function wake() {
     reel.classList.remove("is-idle");
@@ -427,7 +427,7 @@
   stage.addEventListener("pointerleave", headless);
   stage.addEventListener("focusin", wake);
 
-  /* ---------- klavye ---------- */
+  /* ---- klavye */
 
   stage.addEventListener("keydown", function (e) {
     if (e.target !== stage && e.target !== video) return;
@@ -486,7 +486,7 @@
     }
   });
 
-  /* ---------- başlangıç ---------- */
+  /* ---- başlangıç */
 
   if (timeEl) timeEl.textContent = "0:00 / " + fmt(FALLBACK);
   markChapter(0);

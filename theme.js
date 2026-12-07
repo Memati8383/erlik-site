@@ -1,7 +1,6 @@
 /* Tema: açık (kâğıt) / koyu (mürekkep).
-   head'de senkron çalışır; sayfa boyanmadan önce doğru tema uygulanır, böylece
-   koyu temada açık bir kare görünmez. Seçim localStorage'da tutulur, seçim yoksa
-   işletim sistemi tercihi izlenir. */
+   head'de senkron çalışır: sayfa boyanmadan doğru tema uygulanır, koyu temada
+   açık bir kare görünmez. Seçim localStorage'da; yoksa işletim sistemi izlenir. */
 
 (function () {
   "use strict";
@@ -33,9 +32,9 @@
       } catch (e) {}
     }
 
-    /* zorunlu yeniden düzen (void offsetWidth) kaldırıldı: 30 bin pikselik
-       belgede senkron yerleşim hesaplamak geçişi kilitliyordu. Sınıf ve tema
-       aynı görevde yazıldığı için tarayıcı stilleri zaten bir kez hesaplıyor. */
+    /* Zorunlu yeniden düzen (void offsetWidth) kaldırıldı: 30 bin piksellik
+       belgede senkron yerleşim geçişi kilitliyordu. Sınıf ve tema aynı görevde
+       yazıldığı için tarayıcı stilleri zaten bir kez hesaplıyor. */
     var clearSwitching = function () {
       root.classList.remove("theme-switching");
     };

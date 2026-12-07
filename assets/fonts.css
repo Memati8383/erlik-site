@@ -1,6 +1,6 @@
 /* Yerel yazı tipleri — üçüncü taraf istek yok.
-   IBM Plex Sans (gövde + başlık), IBM Plex Mono (veri/kod).
-   Yalnız latin + latin-ext yüklenir; Türkçe karakterler (ş, ğ, İ, ı) latin-ext içinde. */
+   IBM Plex Sans (gövde + başlık), IBM Plex Mono (veri/kod). Yalnız latin +
+   latin-ext yüklenir; Türkçe karakterler (ş, ğ, İ, ı) latin-ext içinde. */
 
 @font-face {
   font-family: 'IBM Plex Sans';

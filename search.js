@@ -1,8 +1,8 @@
 /* ERLIK sitesi — Ctrl+K belge dizini.
 
-   Panelin kendi komut paletinin (Ctrl+K) kâğıt üzerindeki karşılığı:
-   bölümleri, komut kataloğunu ve SSS sorularını tek listede arar.
-   Bağımlılık yok, React yok; klavye ve ekran okuyucu ile tam kullanılır. */
+   Panelin komut paletinin (Ctrl+K) kâğıt üzerindeki karşılığı: bölümleri,
+   komut kataloğunu ve SSS sorularını tek listede arar. Bağımlılık yok;
+   klavye ve ekran okuyucuyla tam kullanılır. */
 
 (function () {
   "use strict";
@@ -44,7 +44,7 @@
     return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   }
 
-  /* ---------- dizin ---------- */
+  /* ---- dizin */
 
   function buildIndex() {
     var seen = Object.create(null);
@@ -96,7 +96,7 @@
     });
   }
 
-  /* ---------- arama ---------- */
+  /* ---- arama */
 
   function score(item, q) {
     var title = lower(item.title);
@@ -144,7 +144,7 @@
     results = scored.slice(0, 20).map(function (r) { return r.item; });
   }
 
-  /* ---------- çizim ---------- */
+  /* ---- çizim */
 
   function highlight(el, text, query) {
     var q = lower(query);
@@ -239,7 +239,7 @@
     options[i].scrollIntoView({ block: "nearest" });
   }
 
-  /* ---------- gezinme ---------- */
+  /* ---- gezinme */
 
   function choose(i) {
     var item = results[i];
@@ -259,7 +259,7 @@
     }
   }
 
-  /* ---------- aç / kapat ---------- */
+  /* ---- aç / kapat */
 
   function open() {
     if (!dialog.hidden) return;
@@ -318,7 +318,7 @@
     }
   }
 
-  /* ---------- olaylar ---------- */
+  /* ---- olaylar */
 
   openers.forEach(function (el) {
     el.addEventListener("click", open);

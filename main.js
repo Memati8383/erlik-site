@@ -5,7 +5,7 @@
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- içindekiler: aktif başlık ---------- */
+  /* ---- içindekiler: aktif başlık */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
   var targets = tocLinks
     .map(function (a) {
@@ -46,7 +46,7 @@
     targets.forEach(function (t) { obs.observe(t.el); });
   }
 
-  /* ---------- mobil menü ---------- */
+  /* ---- mobil menü */
   var mobileNav = document.querySelector(".mobile-nav");
   var mobileToc = document.querySelector(".mobile-toc");
 
@@ -74,7 +74,7 @@
     });
   }
 
-  /* ---------- okuma ilerlemesi + yukarı çık ---------- */
+  /* ---- okuma ilerlemesi + yukarı çık */
   var progress = document.querySelector(".scroll-progress span");
   var toTop = document.querySelector(".to-top");
   var ticking = false;
@@ -113,7 +113,7 @@
     });
   }
 
-  /* ---------- ekran görüntüsü büyütme ---------- */
+  /* ---- ekran görüntüsü büyütme */
   var box = document.getElementById("lightbox");
   var boxImg = box ? box.querySelector("img") : null;
   var closeBtn = box ? box.querySelector(".lightbox-close") : null;
@@ -121,9 +121,9 @@
   var inertTargets = [];
 
   /* Diyalog açıkken arka planı odak ve ekran okuyucu sırasından çıkar.
-     Kapanırken öğelerin özgün aria-hidden değerleri geri yüklenir; aksi
-     hâlde dekoratif katmanlar (ör. .page-texture) erişilebilirlik
-     ağacına geri döner ve sayfa bölge denetiminde hata verir. */
+     Kapanırken özgün aria-hidden değerleri geri yüklenir; yoksa dekoratif
+     katmanlar (ör. .page-texture) erişilebilirlik ağacına döner ve bölge
+     denetimi hata verir. */
   function setBackgroundInert(on) {
     if (on) {
       inertTargets = Array.prototype.filter.call(document.body.children, function (el) {
@@ -215,10 +215,10 @@
     });
   }
 
-  /* ---------- büyüteç ---------- */
-  /* 21st.dev'deki Lens bileşeninden uyarlandı (Manu Arora / Aceternity UI, MIT).
-     Plakanın üzerinde gezen cam, altındaki pikselleri 2 katına büyütür; ışaretçi
-     plakadan çıkınca veya sayfa kaydırılınca kaybolur. Yalnızca fareli cihazlarda. */
+  /* ---- büyüteç */
+  /* 21st.dev "Lens" (Manu Arora / Aceternity UI, MIT) uyarlaması. Plakanın
+     üzerinde gezen cam altındaki pikselleri 2 katına büyütür; imleç çıkınca
+     veya sayfa kaydırılınca kaybolur. Yalnızca fareli cihazlarda. */
 
   var LENS_SIZE = 168;
   var LENS_ZOOM = 1.7;
@@ -289,10 +289,10 @@
     document.querySelectorAll("figure.shot img, figure.hero-shot img").forEach(setupLens);
   }
 
-  /* ---------- SSS: açılma / kapanma animasyonu ---------- */
-  /* <details> yüksekliği kendi kendine canlandırmıyor: açarken yanıtın ölçülen
-     yüksekliğine geçilir, kapatırken önce sabitlenip sıfıra çekilir. Hareket
-     azaltma tercihinde tarayıcının kendi (anlık) davranışı bırakılır. */
+  /* ---- SSS: açılma / kapanma animasyonu */
+  /* <details> yüksekliği kendi kendine canlanmaz: açarken ölçülen
+     yüksekliğe geçilir, kapatırken önce sabitlenip sıfıra çekilir.
+     Hareket azaltmada tarayıcının anlık davranışı bırakılır. */
 
   var FAQ_MS = 260;
 
@@ -353,7 +353,7 @@
     });
   });
 
-  /* ---------- dış bağlantılar ---------- */
+  /* ---- dış bağlantılar */
   document.querySelectorAll('a[href^="http"]').forEach(function (a) {
     if (a.hostname && a.hostname !== location.hostname) {
       a.target = "_blank";
@@ -361,8 +361,8 @@
     }
   });
 
-  /* ---------- yatay kaydırılabilir bölgeler ---------- */
-  /* Diyagram/tablo/kod blokları yatay taşarsa klavyeyle de kaydırılabilmeli. */
+  /* ---- yatay kaydırılabilir bölgeler
+     Diyagram/tablo/kod blokları yatay taşarsa klavyeyle de kaydırılabilmeli. */
   var scrollables = document.querySelectorAll(".diagram, .table-wrap, pre");
 
   function syncScrollableRegions() {
@@ -407,8 +407,8 @@
     });
   }, { passive: true });
 
-  /* ---------- doğrudan gelen çapa bağlantısı ---------- */
-  /* Tarayıcı hash'e yazı tipleri yüklenmeden atlar; metin yeniden akınca
+  /* ---- doğrudan gelen çapa bağlantısı
+     Tarayıcı hash'e yazı tipleri yüklenmeden atlar; metin yeniden akınca
      hedef kayar. Fontlar hazır olunca konumu bir kez düzelt. */
   function correctHashPosition() {
     if (!location.hash) return;
@@ -417,7 +417,7 @@
     target.scrollIntoView({ behavior: "auto", block: "start" });
   }
 
-  /* Yumuşak kaydırma sürerken görsel yüksekliği değişirse hedef kayar;
+  /* Yumuşak kaydırma sürerken görsel yükseklik değişirse hedef kayar;
      kaydırma bittikten sonra konumu bir kez düzelt. */
   var hashCorrectionTimer = 0;
 
@@ -455,13 +455,13 @@
     if (link && link.getAttribute("href").length > 1) scheduleHashCorrection();
   });
 
-  /* ---------- yarım ton imza: ERLİK ----------
-     Fikir 21st.dev'deki "Halftone Wordmark Footer" (Kedhareswer Naidu, MIT):
-     kelime yarım ton noktalarla basılır, noktalar imlecin çevresinden yay gibi
-     açılır, hareket ettikçe rengi ısınır, tıklayınca içinden bir halka geçer.
-     Burada kâğıt/mürekkep diline çevrildi ve ERLİK'e özel iki davranış eklendi:
-       · Kelime sayfaya girdiğinde soldan sağa “basılır”; İ'nin noktası mühür
-         mavisinde kalır ve en son, küçük bir baskı sıçramasıyla yerleşir.
+  /* ---- yarım ton imza: ERLİK
+     Fikir: 21st.dev "Halftone Wordmark Footer" (Kedhareswer Naidu, MIT).
+     Kelime yarım ton noktalarla basılır; noktalar imlecin çevresinden yay gibi
+     açılır, imleç gezindikçe renk ısınır, tıklayınca içinden halka geçer.
+     Kâğıt/mürekkep diline çevrildi; iki davranış eklendi:
+       · Kelime görünür olunca soldan sağa "basılır"; İ'nin noktası mühür
+         mavisinde kalır ve en son küçük bir sıçramayla yerleşir.
        · Mürekkep, imlecin geçtiği noktalarda mühür mürekkebine döner. */
 
   function setupHalftoneWordmark() {
@@ -577,8 +577,8 @@
       var sealTo = x0 + mctx.measureText("ERLİ").width;
 
       /* maskeyi ızgara çözünürlüğüne indir: her hücrenin ortalama kapsamı
-         nokta yarıçapına dönüşür (tek piksel örneklemek kenarları
-         tırtıklı ve gürültülü bırakıyordu) */
+         nokta yarıçapına dönüşür (tek piksel örneklemek kenarları tırtıklı
+         ve gürültülü bırakıyordu) */
       var cols = Math.max(1, Math.round(cssW / pitch));
       var rows = Math.max(1, Math.round(cssH / pitch));
       var cellW = cssW / cols;
@@ -864,12 +864,12 @@
 
   setupHalftoneWordmark();
 
-  /* ---------- canlı noktalı kâğıt ----------
-     Arka plan düz durmasın: sayfanın noktalı kâğıdı artık canvas'ta. Fikir
-     21st.dev'deki "Particles BG" ve "ASMR background" bileşenlerinden: imleç
-     arka planla etkileşir. Burada parçacık, birleştirme çizgisi ve parıltı yok;
-     imleç noktaları yay gibi yana itiyor, tıklama içlerinden bir halka
-     geçiriyor, hepsi sonra yerine oturuyor. Dokunmatikte parmakla da çalışır. */
+  /* ---- canlı noktalı kâğıt
+     Sayfanın noktalı kâğıdı artık canvas'ta. Fikir: 21st.dev "Particles BG"
+     ve "ASMR background" — imleç arka planla etkileşir. Burada parçacık,
+     birleştirme çizgisi ve parıltı yok; imleç noktaları yay gibi iter,
+     tıklama içlerinden halka geçirir, sonra hepsi yerine oturur.
+     Dokunmatikte parmakla da çalışır. */
 
   function setupDotPaper() {
     var canvas = document.querySelector(".page-dots");
@@ -1120,12 +1120,12 @@
 
   setupDotPaper();
 
-  /* ---------- gece takımyıldızı ----------
+  /* ---- gece takımyıldızı
      Koyu temada noktalı kâğıt yerini gökyüzüne bırakır: seyrek yıldızlar ve
-     aralarında çok soluk bağlantı çizgileri. İmleç yaklaşınca yıldızlar hafifçe
-     ona çekilir, imleçten yakın yıldızlara çizgi uzanır; panelin düğüm/bağlantı
-     mantığının arka plandaki karşılığı. Yalnızca koyu temada çalışır, sekme
-     arkada kalınca durur, reduced-motion açıksa tek kare çizilir. */
+     aralarında çok soluk bağlantı çizgileri. İmleç yaklaşınca yıldızlar
+     hafifçe ona çekilir, yakın yıldızlara çizgi uzanır — panelin düğüm/
+     bağlantı mantığının arka plan karşılığı. Yalnız koyu temada çalışır;
+     sekme arkada kalınca durur, reduced-motion açıksa tek kare çizilir. */
 
   function setupNightSky() {
     var layer = document.querySelector(".page-texture");
@@ -1420,10 +1420,10 @@
 
   setupNightSky();
 
-  /* ---------- modül kartlarında imleç lambası ----------
+  /* ---- modül kartlarında imleç lambası
      21st.dev "Feature Section with hover effects" (Manu Arora, MIT) fikri:
-     kart imlece tepki verir. Burada yalnızca kartın içindeki ışığın konumu
-     yazılıyor; boyama tamamen CSS'te (radial-gradient + --mx/--my). */
+     kart imlece tepki verir. Burada yalnızca kart içindeki ışığın konumu
+     yazılır; boyama CSS'te (radial-gradient + --mx/--my). */
 
   function setupModuleLamps() {
     var grid = document.querySelector(".modules");
@@ -1444,9 +1444,9 @@
 
   setupModuleLamps();
 
-  /* ---------- beyan: kaydırmayla mürekkeplenen başlık ----------
+  /* ---- beyan: kaydırmayla mürekkeplenen başlık
      21st.dev "Scroll Fill Headline" (Sajad, MIT) fikri: satırlar kaydırdıkça
-     soldan sağa mürekkebe dönüyor. Dolum yalnızca CSS değişkenine yazılır;
+     soldan sağa mürekkebe döner. Dolum yalnızca CSS değişkenine yazılır;
      boyama background-clip ile CSS'te kalır. Bölüm görüş alanına yaklaşmadan
      ölçüm yapılmaz. */
 
@@ -1513,7 +1513,7 @@
 
   setupStatement();
 
-  /* ---------- terminal plakalarında kopyalama ---------- */
+  /* ---- terminal plakalarında kopyalama */
 
   function setupTerminalCopy() {
     var timers = new WeakMap();

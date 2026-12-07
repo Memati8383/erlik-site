@@ -82,8 +82,8 @@
 
     /* Rakamı önce güvenli boyda (yüksekliğin yarısı, her zaman sığar) çiz,
        gerçek mürekkep sınırlarını ölç, sonra tuvale tam oturacak boyda
-       yeniden çiz. Harf metriklerine güvenmiyoruz: letter-spacing ve
-       font farkları taşmaya yol açıyordu. */
+       yeniden çiz. Harf metriklerine güvenmiyoruz: letter-spacing ve font
+       farkları taşmaya yol açıyordu. */
     var mask = document.createElement("canvas");
     mask.width = cssW;
     mask.height = cssH;
