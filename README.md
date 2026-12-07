@@ -5,7 +5,7 @@
 <h1 align="center">ERLİK · tanıtım dosyası</h1>
 
 <p align="center">
-  <strong>Kâğıt-mürekkep bir operatör dosyası gibi davranan tek sayfalık site.</strong><br>
+  <strong>Kâğıt-mürekkep bir operatör dosyası gibi davranan tanıtım sitesi.</strong><br>
   Android filo komuta panelinin tanıtımı, kurulumu, bağlantı rehberi ve sorun giderme tablosu.
 </p>
 
@@ -19,14 +19,12 @@
 <p align="center">
   <a href="https://memati8383.github.io/erlik-site/"><strong>Canlı site →</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://erlik-panel.erlik-menu.workers.dev/">Cloudflare kopyası</a>
-  &nbsp;·&nbsp;
   <a href="https://github.com/Memati8383/erlik">Panel deposu</a>
 </p>
 
 <p align="center">
   <a href="assets/media/erlik-tanitim.mp4" title="Tanıtım filmini oynat (MP4, 5,0 MB)">
-    <img src="assets/media/erlik-hero.gif" width="100%" alt="ERLİK tanıtım filmi — komuta panosu, cihaz dağılımı ve canlı olay akışı">
+    <img src="assets/media/erlik-tanitim-poster.jpg" width="100%" alt="ERLİK tanıtım filmi — komuta panosu, cihaz dağılımı ve canlı olay akışı">
   </a>
   <br>
   <sub><b>Filmden yedi saniyelik döngü</b> · tamamı <a href="assets/media/erlik-tanitim.mp4">01:04 · 5,0 MB</a> ·
@@ -55,15 +53,18 @@ ya da derleme adımı yok. Dosyalar olduğu gibi servis edilir.
 | 10 | Lisans ve iletişim | Kullanım sınırı, geliştirici, imza |
 
 Metin, panelin kendi README'siyle aynı kaynaktan beslenir; sürüm, port ve bayrak
-bilgileri oradan gelir.
+bilgileri oradan gelir. Lisans bölümü ayrıca <a href="gizlilik.html">gizlilik ve KVKK</a>
+ile <a href="kullanim-kosullari.html">kullanım koşulları</a> sayfalarına bağlanır;
+bu iki belge de aynı kâğıt-mürekkep düzenini kullanır.
 
 Tanıtım filmi sayfanın üstünde gömülüdür: `01:04 · 1280 × 720 · 30 fps · H.264 + AAC · 5,0 MB`.
 Video `preload="none"` ile durur, ilk oynatmada indirilir; sahne şeridi sekiz kesime
 doğrudan atlar. Dosya ayrıca `assets/media/erlik-tanitim.mp4` altından indirilebilir.
-Kapağın kendisi de aynı filmden alınan 8 saniyelik sessiz bir döngüdür
-(`erlik-hero.mp4`, 272 KB); hareket azaltma tercihinde durur. README'nin üstündeki
-görsel, aynı filmden alınan 7 saniyelik bir GIF döngüsüdür (`erlik-hero.gif`, 699 KB)
-ve tam MP4'e bağlantı verir.
+Türkçe sahne açıklamaları `erlik-tanitim.tr.vtt` dosyasındadır; oynatıcıdaki **CC**
+düğmesi altyazıyı açar. Kapağın kendisi de aynı filmden alınan 8 saniyelik sessiz bir
+döngüdür (`erlik-hero.mp4`, 272 KB); hareket azaltma tercihinde durur ve sağ alttaki
+düğmeyle duraklatılabilir. README'nin üstündeki görsel, filmin kendi posteri ve tam
+MP4'e bağlantı verir.
 
 ---
 
@@ -104,25 +105,28 @@ görüntülerinin kendisi.
 
 ```text
 erlik-site/
-├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri   (~70 KB)
-├─ 404.html            "Bu sayfa dosyada yok" fişi + dither rakam        (~6.7 KB)
-├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı        (~53 KB)
-├─ main.js             mermaid, tema paleti, TOC, lens, SSS, canvas      (~42 KB)
-├─ film.js             tanıtım filmi oynatıcısı, sahne şeridi, kısayollar
+├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri   (~75 KB)
+├─ gizlilik.html       gizlilik politikası + KVKK aydınlatma metni       (~6.7 KB)
+├─ kullanim-kosullari.html  lisans, etik kullanım, sorumluluk sınırları   (~7.5 KB)
+├─ 404.html            "Bu sayfa dosyada yok" fişi + dither rakam        (~6.9 KB)
+├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı        (~72 KB)
+├─ main.js             arama, tema paleti, TOC, lens, SSS, canvas        (~37 KB)
+├─ search.js           sayfa içi arama (klavye kısayolu, başlık indeksi)
+├─ film.js             tanıtım filmi oynatıcısı, altyazı, sahne şeridi
 ├─ theme.js            açık/koyu tema uygulama, localStorage, anahtar    (~3.1 KB)
-├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi        (~8.5 KB)
+├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi        (~8.7 KB)
 ├─ _headers            Cloudflare için CSP ve güvenlik başlıkları
 ├─ robots.txt · sitemap.xml · .nojekyll
 └─ assets/
    ├─ erlik-mark.png · og-cover.jpg
    ├─ fonts.css        @font-face tanımları
    ├─ fonts/           6 IBM Plex woff2 (Sans var, Mono 400/500)
-   ├─ media/           tanıtım filmi (MP4 + poster + GIF döngü) ve 8 sahne küçük resmi
-   ├─ shots/           20 WebP ekran görüntüsü
-   └─ vendor/          mermaid.min.js (yerel, CDN yok)
+   ├─ diagrams/        6 şema × açık/koyu = 12 önceden basılmış SVG
+   ├─ media/           tanıtım filmi (MP4 + poster + VTT) ve 8 sahne küçük resmi
+   └─ shots/           20 WebP ekran görüntüsü
 ```
 
-Dış istek yoktur: yazı tipleri, mermaid ve görseller aynı depodan gelir.
+Dış istek yoktur: yazı tipleri, şemalar ve görseller aynı depodan gelir.
 `index.html` içinde ayrıca `<meta http-equiv="Content-Security-Policy">` bulunur,
 yani `_headers` desteklemeyen statik sunucularda da politika geçerlidir.
 
@@ -141,20 +145,21 @@ python -m http.server 8412
 `file://` ile açmak da çoğu şeyi gösterir; ancak `fetch` ve font `unicode-range`
 davranışı için HTTP üzerinden bakmak daha doğru.
 
-Değişiklikten sonra `style.css`, `main.js`, `theme.js` ve `dither404.js`
-bağlantılarındaki `?v=` sayısını artırın — aksi halde tarayıcı eski dosyayı
-önbellekten verir.
+Değişiklikten sonra `style.css`, `main.js`, `search.js`, `film.js`, `theme.js` ve
+`dither404.js` bağlantılarındaki `?v=` sayısını artırın — aksi halde tarayıcı eski
+dosyayı önbellekten verir.
 
 ---
 
 ## Yayın
 
-Aynı dosyalar iki yerde birden çalışır:
+Kanonik adres GitHub Pages'tir; bütün `canonical`, `og:url`, JSON-LD, `sitemap.xml`
+ve `robots.txt` kayıtları oraya işaret eder.
 
 | Hedef | Kaynak | Not |
 |---|---|---|
-| **GitHub Pages** | Bu depo, `main` dalı kökü | Her push'ta otomatik derlenir. `404.html` bilinmeyen yollar için Pages tarafından sunulur. |
-| **Cloudflare Worker** | [`erlik`](https://github.com/Memati8383/erlik) deposundaki `site/` klasörü | `wrangler.jsonc` → `assets.directory: "site"`, `not_found_handling: "404-page"`. |
+| **GitHub Pages** (kanonik) | Bu depo, `main` dalı kökü | Her push'ta otomatik derlenir. `404.html` bilinmeyen yollar için Pages tarafından sunulur. |
+| **Cloudflare Worker** (ikincil) | [`erlik`](https://github.com/Memati8383/erlik) deposundaki `site/` klasörü | `wrangler.jsonc` → `assets.directory: "site"`, `not_found_handling: "404-page"`. |
 
 Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akışı:
 
@@ -162,6 +167,7 @@ Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akış
 # panel deposunda site/ değiştiyse
 rsync -a --delete \
   --exclude '.git' \
+  --exclude 'README.md' \
   erlik/site/ erlik-site/
 ```
 
@@ -180,6 +186,8 @@ sayar, ama aynı politika `index.html` içindeki meta etiketiyle de verilir.
   konturlu metne döner, terminal plakalarında kopyalama düğmesi gizlenir.
 - **JS yoksa:** içerik olduğu gibi okunur; 404 rakamı konturlu `404` olarak kalır.
 - **Klavye:** odak halkaları mühür renginde, `skip-link` ilk sekmede görünür.
+- **Altyazı:** tanıtım filmi Türkçe sahne açıklamaları taşır; oynatıcıdaki **CC**
+  düğmesi ve `C` kısayolu açar. Hareket azaltma tercihinde kapak döngüsü durur.
 - **Pano:** Kopyala düğmesi `navigator.clipboard` yoksa `execCommand` yedeğine düşer.
 
 ---

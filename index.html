@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ERLİK — Android filo komuta paneli</title>
 <meta name="description" content="ERLİK: Win32 + DirectX 11 + Dear ImGui ile çizilen Android filo komuta paneli. Kurulum, bağlantı, kullanım ve sorun giderme rehberi.">
-<link rel="canonical" href="https://erlik-panel.erlik-menu.workers.dev/">
+<link rel="canonical" href="https://memati8383.github.io/erlik-site/">
 <meta name="robots" content="index, follow">
 
 <meta property="og:type" content="website">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="ERLİK — Android filo komuta paneli">
 <meta property="og:description" content="Win32 + DirectX 11 + Dear ImGui ile çizilen Android filo komuta paneli. Kurulum, bağlantı, kullanım ve sorun giderme rehberi.">
-<meta property="og:url" content="https://erlik-panel.erlik-menu.workers.dev/">
-<meta property="og:image" content="https://erlik-panel.erlik-menu.workers.dev/assets/og-cover.jpg">
+<meta property="og:url" content="https://memati8383.github.io/erlik-site/">
+<meta property="og:image" content="https://memati8383.github.io/erlik-site/assets/og-cover.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1060">
 <meta property="og:image:height" content="660">
@@ -25,13 +25,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ERLİK — Android filo komuta paneli">
 <meta name="twitter:description" content="Win32 + DirectX 11 + Dear ImGui ile çizilen Android filo komuta paneli.">
-<meta name="twitter:image" content="https://erlik-panel.erlik-menu.workers.dev/assets/og-cover.jpg">
+<meta name="twitter:image" content="https://memati8383.github.io/erlik-site/assets/og-cover.jpg?v=2">
 <link rel="icon" href="assets/erlik-mark.png">
 <meta name="theme-color" content="#e9ebe5">
-<link rel="preload" href="assets/shots/02-dashboard.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="assets/media/erlik-hero-poster.jpg?v=1" as="image" type="image/jpeg" fetchpriority="high">
 <link rel="stylesheet" href="assets/fonts.css">
 <!-- v= sürümü: tarayıcı eski css/js'i önbellekten vermesin -->
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=23">
 <script src="theme.js?v=17"></script>
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Windows 10, Windows 11",
       "softwareVersion": "1.0.0",
-      "url": "https://erlik-panel.erlik-menu.workers.dev/",
+      "url": "https://memati8383.github.io/erlik-site/",
       "downloadUrl": "https://github.com/Memati8383/erlik/releases/latest",
       "license": "https://github.com/Memati8383/erlik/blob/main/LICENSE",
       "author": { "@type": "Person", "name": "ferit22901" }
@@ -53,8 +53,8 @@
       "@type": "VideoObject",
       "name": "ERLİK — bir dakikada komuta paneli",
       "description": "ERLİK tanıtım filmi: açılış, komuta panosu, cihaz listesi, uzaktan kumanda, dosya ve konum, ajan paketleme, güvenlik ve denetim.",
-      "thumbnailUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim-poster.jpg",
-      "contentUrl": "https://erlik-panel.erlik-menu.workers.dev/assets/media/erlik-tanitim.mp4",
+      "thumbnailUrl": "https://memati8383.github.io/erlik-site/assets/media/erlik-tanitim-poster.jpg",
+      "contentUrl": "https://memati8383.github.io/erlik-site/assets/media/erlik-tanitim.mp4",
       "uploadDate": "2026-12-06",
       "duration": "PT1M4S",
       "width": 1280,
@@ -151,6 +151,11 @@
         <a href="#sss">SSS</a>
       </nav>
     </details>
+    <button class="search-trigger" type="button" data-cmdk-open aria-haspopup="dialog" aria-controls="cmdk" aria-expanded="false" aria-label="Belgede ara (Ctrl+K)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <span class="search-trigger__label">Ara</span>
+      <kbd>Ctrl K</kbd>
+    </button>
     <label class="theme-switch">
       <input type="checkbox" class="theme-switch__checkbox" role="switch" aria-label="Koyu tema">
       <div class="theme-switch__container">
@@ -194,9 +199,12 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
         Tanıtım filmi · 1:04
       </a>
-      <a class="btn" href="#kurulum">Kurulum rehberi</a>
-      <a class="btn" href="#baglanti">Bağlantı nasıl kurulur</a>
     </div>
+    <p class="hero-links">
+      <a href="#kurulum">Kurulum rehberi</a>
+      <a href="#baglanti">Bağlantı nasıl kurulur</a>
+      <a href="#lisans">SHA-256 doğrula</a>
+    </p>
   </div>
   <dl class="spec">
     <div><dt>Platform</dt><dd>Windows 10 2004+ / 11</dd></div>
@@ -205,12 +213,19 @@
     <div><dt>Diller</dt><dd>7 dil, varsayılan Türkçe</dd></div>
   </dl>
   <figure class="hero-shot">
-    <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata"
-           width="1280" height="720" poster="assets/media/erlik-hero-poster.jpg?v=1"
-           aria-label="ERLİK komuta panosu — tanıtım filminden döngü">
-      <source src="assets/media/erlik-hero.mp4?v=1" type="video/mp4">
-      <img loading="eager" fetchpriority="high" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp" alt="ERLİK komuta panosu">
-    </video>
+    <div class="hero-media">
+      <video class="hero-video" data-hero-video autoplay muted loop playsinline preload="metadata"
+             width="1280" height="720" poster="assets/media/erlik-hero-poster.jpg?v=1"
+             aria-label="ERLİK komuta panosu — tanıtım filminden döngü">
+        <source src="assets/media/erlik-hero.mp4?v=1" type="video/mp4">
+        <img loading="eager" fetchpriority="high" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp?v=2" alt="ERLİK komuta panosu">
+      </video>
+      <button class="hero-toggle" type="button" data-hero-toggle aria-label="Arka plan döngüsünü duraklat" aria-pressed="false">
+        <svg class="hero-toggle__pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="hero-toggle__play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        <span class="hero-toggle__label">Duraklat</span>
+      </button>
+    </div>
     <figcaption>Pano — tanıtım filminden kısa döngü; sayaçlar, son konum ve canlı olay akışı.</figcaption>
   </figure>
 </section>
@@ -239,8 +254,11 @@
       <video class="reel-video" controls preload="none" playsinline width="1280" height="720"
              poster="assets/media/erlik-tanitim-poster.jpg?v=3" aria-label="ERLİK tanıtım filmi">
         <source src="assets/media/erlik-tanitim.mp4?v=3" type="video/mp4">
+        <track kind="captions" src="assets/media/erlik-tanitim.tr.vtt?v=1" srclang="tr" label="Türkçe sahne açıklamaları">
         Tarayıcın videoyu oynatamıyor. <a href="assets/media/erlik-tanitim.mp4?v=3" download="erlik-tanitim.mp4">MP4 dosyasını indir</a>.
       </video>
+
+      <div class="reel-captions" data-reel-captions hidden></div>
 
       <button class="reel-launch" type="button" data-reel-play>
         <span class="reel-launch-ring" aria-hidden="true">
@@ -266,6 +284,7 @@
             <svg class="i-vol-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
             <svg class="i-vol-off" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="m16 10 5 5M21 10l-5 5"/></svg>
           </button>
+          <button class="reel-btn reel-text" type="button" data-reel-cc aria-label="Altyazıyı aç" aria-pressed="false">CC</button>
           <button class="reel-btn" type="button" data-reel-pip aria-label="Resim içinde resim" hidden>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><rect x="12" y="11" width="7" height="6"/></svg>
           </button>
@@ -280,7 +299,7 @@
 
     <p class="reel-hint">
       <span>
-        <kbd>Space</kbd> oynat/durdur · <kbd>←</kbd><kbd>→</kbd> 5 sn · <kbd>M</kbd> ses · <kbd>F</kbd> tam ekran
+        <kbd>Space</kbd> oynat/durdur · <kbd>←</kbd><kbd>→</kbd> 5 sn · <kbd>M</kbd> ses · <kbd>C</kbd> altyazı · <kbd>F</kbd> tam ekran
       </span>
     </p>
   </div>
@@ -303,6 +322,7 @@
     <a href="#komutlar">Komut kataloğu</a>
     <a href="#sorun">Sorun giderme</a>
     <a href="#sss">SSS</a>
+    <a href="#beyan">Beyan</a>
     <a href="#lisans">Lisans</a>
   </aside>
 
@@ -344,30 +364,10 @@
     </div>
 
     <figure class="diagram">
-      <pre class="mermaid">
-flowchart LR
-    subgraph WS["Windows iş istasyonu"]
-        P["ERLIK.exe<br/>ImGui + D3D11"]
-        D["erlikd<br/>Go admin API"]
-        L["%APPDATA%\\ERLIK<br/>config.ini · logs"]
-        P --- L
-    end
-
-    subgraph NET["Genel ağ"]
-        CF["cloudflared<br/>HTTPS tüneli"]
-    end
-
-    subgraph PH["Android cihaz"]
-        A["Ajan APK<br/>Kotlin servis"]
-    end
-
-    P -- "HTTPS · JSON /api/*" --> D
-    D -- "SSE /api/stream" --> P
-    D -- "gRPC · mTLS" --> A
-    A -- "kayıt + canlı ekran" --> D
-    D --- CF
-    CF --- A
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/01-light.svg" width="1060" height="337" style="max-width:1060px" alt="Bileşenler ve veri yolları: Windows iş istasyonunda panel ve erlikd, genel ağda cloudflared tüneli, Android cihazda ajan." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/01-dark.svg" width="1060" height="337" style="max-width:1060px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 1 — Bileşenler ve veri yolları. Panel hiçbir zaman cihazla doğrudan konuşmaz.</figcaption>
     </figure>
 
@@ -469,20 +469,10 @@ flowchart LR
     çıktı tek başına çalışır — Visual C++ redistributable kurmak gerekmez.</p>
 
     <figure class="diagram">
-      <pre class="mermaid">
-flowchart TD
-    A["ERLIK-1.0.0.exe indir<br/>veya build.bat"] --> B{"EXE açıldı mı?"}
-    B -->|hayır| B1["vcvars64.bat / DirectX hatası<br/>→ Sorun giderme"]
-    B -->|evet| C["Lisans ekranı"]
-    C --> D["Sunucu adresi + parola"]
-    D --> E{"erlikd çalışıyor mu?"}
-    E -->|hayır| E1["erlikd -lan<br/>8445 portu"]
-    E1 --> D
-    E -->|evet| F["5 aşama: TLS → sertifika<br/>→ kimlik → cihazlar → hazır"]
-    F --> G["Kabuk açılır"]
-    G --> H["Cihaz kaydı<br/>Kopya → anahtar → APK"]
-    H --> I["İzleme, kumanda, dosya, konum"]
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/02-light.svg" width="613" height="1213" style="max-width:613px" alt="Sıfırdan kullanılabilir panele kadar kurulum akışı." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/02-dark.svg" width="613" height="1213" style="max-width:613px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 2 — Sıfırdan kullanılabilir panele kadar yol.</figcaption>
     </figure>
 
@@ -532,12 +522,12 @@ flowchart TD
     </ol>
 
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/20-connect.webp" alt="Bağlantı ekranı: beş aşama">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/20-connect.webp?v=2" alt="Bağlantı ekranı: beş aşama">
       <figcaption>Bağlantı ekranı — beş aşama. Sunucuya ulaşılamazsa altta “Sunucu kapalı görünüyor. erlikd çalışıyor mu?” ipucu çıkar.</figcaption>
     </figure>
 
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/18-login.webp" alt="Lisans ekranı">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/18-login.webp?v=2" alt="Lisans ekranı">
       <figcaption>Lisans ekranı — anahtar, “Beni hatırla”, dil seçimi. Anahtar DPAPI ile şifrelenip saklanır.</figcaption>
     </figure>
 
@@ -571,34 +561,15 @@ erlikd -panel-open     # yalnız loopback'te giriş ekranını atla (kimlik doğ
     </div>
 
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/19-connect.webp" alt="Başarılı yeniden bağlanma bildirimi">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/19-connect.webp?v=2" alt="Başarılı yeniden bağlanma bildirimi">
       <figcaption>Bağlantı oturumu hatırlanır: sonraki açılışta “Tekrar hoş geldin” bildirimiyle doğrudan panoya düşer.</figcaption>
     </figure>
 
     <figure class="diagram">
-      <pre class="mermaid">
-sequenceDiagram
-    autonumber
-    actor U as Operatör
-    participant P as ERLIK.exe
-    participant D as erlikd
-    participant A as Ajan APK
-
-    U->>P: Lisans anahtarı
-    P->>P: Biçim doğrulama (16+ karakter)
-    P->>D: POST /api/login { password }
-    D-->>P: erlik_session + erlik_csrf
-    P->>D: GET /api/whoami
-    D-->>P: { authenticated }
-    P->>D: GET /api/devices
-    D-->>P: device[]
-
-    A->>D: Kayıt anahtarı ile enroll
-    D-->>A: veri düzlemi adresi
-    A->>D: gRPC stream (mTLS)
-    D-->>P: SSE /api/stream — event: log
-    P->>D: GET /api/devices/{id}/commands
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/03-light.svg" width="860" height="805" style="max-width:860px" alt="Oturum açma ve ajan kaydı sırası: panel, sunucu ve ajan arasındaki iletiler." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/03-dark.svg" width="860" height="805" style="max-width:860px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 3 — Oturum açma ve ajan kaydı. Panel ile ajan birbirini hiç görmez.</figcaption>
     </figure>
   </section>
@@ -620,7 +591,7 @@ sequenceDiagram
       <li>Kota göstergesi depolama doluluğunu gösterir — panel <em>uyarır</em>, asla veri silmez.</li>
     </ul>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp" alt="Pano">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/02-dashboard.webp?v=2" alt="Pano">
       <figcaption>Pano — sayaçlar, konum haritası ve son olaylar.</figcaption>
     </figure>
 
@@ -634,7 +605,7 @@ sequenceDiagram
       <li>İptal edilen cihaz geri dönmez; kaydı geçmişte kalır.</li>
     </ul>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/01-devices.webp" alt="Cihazlar">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/01-devices.webp?v=2" alt="Cihazlar">
       <figcaption>Cihazlar — carousel görünümü, durum rozetleri ve son görülme.</figcaption>
     </figure>
 
@@ -647,23 +618,23 @@ sequenceDiagram
     Sağdaki geçmiş, komutun durumunu sunucunun söylediği gibi gösterir:
     <code>queued → finished / failed</code>. Panel kendi durum makinesini uydurmaz.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/03-device-detail.webp" alt="Takip sekmesi">
-      <figcaption>Takip — PING komutu gönderilmiş, sağda komut geçmişi ve sonuçları.</figcaption>
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/03-device-detail.webp?v=2" alt="Takip sekmesi">
+      <figcaption>Takip — işlem listesi ve komut geçmişi; her satırda durum: sırada, çalışıyor, tamamlandı, başarısız.</figcaption>
     </figure>
 
     <h4>Canlı ekran</h4>
     <p>Ajanın gönderdiği JPEG kareleri gösterilir. Çözme işçi iş parçacığında yapılır, dokuya yalnız yeni kare
     yüklenir; bu yüzden akış sırasında arayüz donmaz.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/04-live-screen.webp" alt="Canlı ekran">
-      <figcaption>Canlı ekran — ajan kareleri, akış durumu göstergesi.</figcaption>
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/04-live-screen.webp?v=2" alt="Canlı ekran">
+      <figcaption>Canlı ekran — akış kapalı; yayın bu sekmeden başlatılır, ajan kareleri geldikçe oynatılır.</figcaption>
     </figure>
 
     <h4>Kumanda</h4>
     <p>Ekran görüntüsü al, koordinata dokun, kaydır, donanım tuşlarına bas, metin yaz, UI ağacını çek ve
     metne göre tıkla. Cihaz yöneticisi eylemleri (kilit, parola, kamera) de burada.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/05-remote.webp" alt="Kumanda">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/05-remote.webp?v=2" alt="Kumanda">
       <figcaption>Kumanda — dokunma koordinatları, kaydırma, tuşlar ve metin girişi.</figcaption>
     </figure>
 
@@ -671,7 +642,7 @@ sequenceDiagram
     <p>Dizin gezme, dosya indirme (blob) ve cihaza yükleme. Silinen dosyalar işaretli kalır;
     <code>FILE_RESTORE</code> ile geri alınabilir, <code>FILE_PURGE</code> kalıcı siler.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/06-files.webp" alt="Dosya gezgini">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/06-files.webp?v=2" alt="Dosya gezgini">
       <figcaption>Dosya — uzak dizin listesi, boyut ve tarih sütunları.</figcaption>
     </figure>
 
@@ -679,7 +650,7 @@ sequenceDiagram
     <p>GPS noktaları OpenStreetMap üzerinde; sağda enlem/boylam, doğruluk, hız, sağlayıcı, son görülme,
     düzeltme sayısı ve rota özeti (toplam mesafe, hareket süresi, durak sayısı).</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/07-location.webp" alt="Konum">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/07-location.webp?v=2" alt="Konum">
       <figcaption>Konum — harita ve rota özeti paneli.</figcaption>
     </figure>
 
@@ -687,7 +658,7 @@ sequenceDiagram
     <p>Cihazdan gelen olaylar: bildirimler, servis durumları, komut sonuçları. Her satırda sıra numarası ve
     JSON yükü görünür. Sütunlar sunucudan geldiği gibi gösterilir.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/08-history.webp" alt="Olay geçmişi">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/08-history.webp?v=2" alt="Olay geçmişi">
       <figcaption>Geçmiş — olay akışı ve yük ayrıntısı.</figcaption>
     </figure>
 
@@ -695,7 +666,7 @@ sequenceDiagram
     <p>Yeni cihaz eklemek için tek kullanımlık anahtar üretilir, panoya kopyalanır ve dört adımlı rehberle
     ajana girilir. Anahtar sunucuda tek kullanımlıktır; yeniden kullanılamaz.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/09-clone.webp" alt="Kopya sekmesi">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/09-clone.webp?v=2" alt="Kopya sekmesi">
       <figcaption>Kopya — anahtar üretimi ve kurulum adımları.</figcaption>
     </figure>
 
@@ -709,7 +680,7 @@ sequenceDiagram
       <li>Değişiklik cihaza <code>CONFIG_APPLY</code> komutuyla iner.</li>
     </ul>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/10-config.webp" alt="Yapılandırma">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/10-config.webp?v=2" alt="Yapılandırma">
       <figcaption>Yapılandırma — global belge ve revizyon listesi.</figcaption>
     </figure>
 
@@ -718,7 +689,7 @@ sequenceDiagram
     Süzgeçler bunları ayırır; proto enum adları okunur metne çevrilir (“COMMAND_TYPE_PING” → “ping”).
     Görünen her şey CSV olarak dışa aktarılabilir.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/11-logs.webp" alt="Loglar">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/11-logs.webp?v=2" alt="Loglar">
       <figcaption>Loglar — canlı akış, süzgeçler ve dışa aktarma.</figcaption>
     </figure>
 
@@ -734,24 +705,14 @@ sequenceDiagram
       <li><strong>Derle ve kur</strong><p><em>Derle</em> → <em>Kur + izin</em> (ADB) veya QR ile telefonda aç.</p></li>
     </ol>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/12-apk.webp" alt="APK üretimi">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/12-apk.webp?v=2" alt="APK üretimi">
       <figcaption>APK üretimi — binder, ajan, kimlik, izin/özellik maskeleri ve gizleme katmanları.</figcaption>
     </figure>
     <figure class="diagram">
-      <pre class="mermaid">
-flowchart TD
-    B["Binder seç<br/>erlikbinder.exe"] --> G["Ajan APK seç"]
-    G --> M["Etiket · paket · ikon"]
-    M --> S["Sunucu adresi + CA"]
-    S --> P["İzin maskesi + özellik maskesi"]
-    P --> H["Gizleme katmanları"]
-    H --> C{"Derle"}
-    C --> C1["1. hazırla: geçici dizin"]
-    C1 --> C2["2. yamala: manifest + smali"]
-    C2 --> C3["3. imzala: apksigner"]
-    C3 --> C4["4. yaz: build/ERLIK-*.apk"]
-    C4 --> QR["QR / Kur + izin / ADB"]
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/04-light.svg" width="261" height="1209" style="max-width:261px" alt="APK üretim hattı: keystore, manifest ve binder adımları." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/04-dark.svg" width="261" height="1209" style="max-width:261px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 4 — APK üretim hattı.</figcaption>
     </figure>
 
@@ -765,21 +726,14 @@ flowchart TD
       <li>Tünel kapalıyken panel yalnız LAN/loopback üzerinden erişilebilir.</li>
     </ul>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/13-tunnel.webp" alt="Genel erişim">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/13-tunnel.webp?v=2" alt="Genel erişim">
       <figcaption>Genel erişim — tünel durumu, genel adres ve keşif belgesi.</figcaption>
     </figure>
     <figure class="diagram">
-      <pre class="mermaid">
-flowchart LR
-    O["Operatör: tünel açık"] --> D["erlikd süpervizör"]
-    D --> C["cloudflared süreci"]
-    C --> U["https://*.trycloudflare.com"]
-    D --> J["keşif belgesi (JSON)"]
-    J --> R["Codeberg deposu"]
-    U --> A["Ajan"]
-    R --> A
-    D -.->|"durum yoklanır"| P["Panel /api/tunnel"]
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/05-light.svg" width="1139" height="263" style="max-width:1139px" alt="Tünel ve keşif belgesi akışı." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/05-dark.svg" width="1139" height="263" style="max-width:1139px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 5 — Tünel ve keşif belgesi.</figcaption>
     </figure>
 
@@ -787,7 +741,7 @@ flowchart LR
     <p>Dil (7 dil), vurgu rengi (6 hazır + özel), arka plan stili (Aurora, Waves, Warp, Grid, sabit),
     parçacık/cam/animasyon yoğunluğu, DPI ölçeği, tepsi davranışı, “üstte tut” ve stream proof.</p>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/14-settings.webp" alt="Ayarlar">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/14-settings.webp?v=2" alt="Ayarlar">
       <figcaption>Ayarlar — görünüm, dil ve davranış seçenekleri.</figcaption>
     </figure>
 
@@ -796,16 +750,16 @@ flowchart LR
     paleti sayfa ve cihaz arar; zil simgesi bildirim merkezini açar ve okunmamışları sayar.</p>
     <div class="grid grid-2">
       <figure class="shot shot-inline">
-        <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/15-about.webp" alt="Hakkında">
+        <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/15-about.webp?v=2" alt="Hakkında">
         <figcaption>Hakkında — sürüm ve derleme bilgisi.</figcaption>
       </figure>
       <figure class="shot shot-inline">
-        <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/17-command-palette.webp" alt="Komut paleti">
+        <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/17-command-palette.webp?v=2" alt="Komut paleti">
         <figcaption>Komut paleti — Ctrl+K ile sayfa/cihaz arama.</figcaption>
       </figure>
     </div>
     <figure class="shot">
-      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/16-notifications.webp" alt="Bildirim merkezi">
+      <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/16-notifications.webp?v=2" alt="Bildirim merkezi">
       <figcaption>Bildirim merkezi — toast arşivi ve komut sonuçları.</figcaption>
     </figure>
 
@@ -863,16 +817,10 @@ flowchart LR
     </div>
 
     <figure class="diagram">
-      <pre class="mermaid">
-flowchart LR
-    U["Operatör<br/>Takip / Kumanda"] --> Q["Enqueue()"]
-    Q --> API["POST /api/devices/{id}/commands"]
-    API --> K["erlikd kuyruğu"]
-    K --> G["gRPC → ajan"]
-    G --> R["sonuç / hata"]
-    R --> V["GET /api/devices/{id}/commands"]
-    V --> UI["komut geçmişi<br/>queued → finished / failed"]
-      </pre>
+      <div class="diagram-art-set">
+        <img class="diagram-art diagram-art--light" src="assets/diagrams/06-light.svg" width="1793" height="86" style="max-width:1793px" alt="Komut yolu: panelden sunucuya, sunucudan ajana komut aktarımı ve durum dönüşü." loading="lazy" decoding="async">
+        <img class="diagram-art diagram-art--dark" src="assets/diagrams/06-dark.svg" width="1793" height="86" style="max-width:1793px" alt="" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
       <figcaption>Şekil 6 — Komut yolu. Durum adları sunucudan gelir, panel yorumlamaz.</figcaption>
     </figure>
 
@@ -1064,32 +1012,85 @@ flowchart LR
     </div>
   </section>
 
+  <!-- ============ BEYAN ============ -->
+  <section id="beyan" class="statement" aria-labelledby="beyan-title">
+    <div class="statement-meta">
+      <span class="statement-kicker">Kapanış beyanı</span>
+      <span class="statement-index" aria-hidden="true">§ 14 — 14</span>
+    </div>
+
+    <div class="statement-body">
+      <div class="statement-lead">
+        <h2 class="statement-copy" id="beyan-title" data-statement>
+          <span class="statement-line">Tek EXE.</span>
+          <span class="statement-line">Sıfır DLL.</span>
+          <span class="statement-line statement-line--stamp">On dört modül.</span>
+        </h2>
+
+        <p class="statement-note">Kurulum sihirbazı yok, çalışma zamanı bağımlılığı yok. Panel Windows 10/11
+        üzerinde tek dosya olarak açılır; geri kalan her şey <code>erlikd</code> ve ajanda çalışır.</p>
+
+        <div class="statement-actions">
+          <a class="btn btn-primary" href="https://github.com/Memati8383/erlik/releases/latest">Sürümü indir</a>
+          <a class="statement-link" href="#kurulum">Kurulum rehberi
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="statement-card">
+        <img loading="lazy" decoding="async" width="1060" height="660" src="assets/shots/16-notifications.webp?v=2" alt="Bildirim merkezi: komut sonuçları ve okunmamış sayacı">
+        <figcaption><span class="statement-fig">Şekil 7</span> Bildirim merkezi — komut arşivi.</figcaption>
+      </figure>
+    </div>
+
+    <div class="statement-meter" aria-hidden="true"><span data-statement-meter></span></div>
+  </section>
+
   <!-- ============ LİSANS ============ -->
   <section id="lisans">
     <div class="section-head">
-      <h2>Lisans ve iletişim</h2>
+      <h2>Lisans, fiyat ve iletişim</h2>
+      <p>Tek seferlik indirme ücretsizdir; kullanım lisansı cihaz sahipliğine bağlıdır.
+      Aşağıdaki özet bağlayıcı değildir — tam metin kullanım koşullarındadır.</p>
     </div>
 
     <div class="colophon">
       <div class="colophon-license">
-        <p class="colophon-tag">Kapalı kaynak</p>
-        <p class="colophon-title">Özel lisans</p>
-        <p class="colophon-text">Yalnızca sahibi olunan veya yönetim yetkisi verilen cihazlarda kullanılmak
-        üzere geliştirilmiştir. Kullanım koşullarının tamamı depodaki lisans dosyasında.</p>
-        <a class="colophon-link" href="https://github.com/Memati8383/erlik/blob/main/LICENSE">
-          LICENSE dosyasını oku
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <p class="colophon-tag">Kapalı kaynak · özel lisans</p>
+        <p class="colophon-title">Yalnızca yetkili cihazlarda</p>
+        <p class="colophon-text">ERLİK, sahibi olduğun veya açıkça yönetim yetkisi verildiğin
+        cihazlarda kullanılmak üzere geliştirilmiştir. Başkasının cihazını izlemek, ele geçirmek
+        veya gizlice denetlemek lisans kapsamı dışındadır. Ayrıntılar:
+        <a href="kullanim-kosullari.html">kullanım koşulları</a>.</p>
+
+        <div class="colophon-price">
+          <span class="colophon-price-label">Fiyat</span>
+          <strong>Teklif üzerine</strong>
+          <span>Kapsam ve bedel, cihaz sayısına göre iletişimde belirlenir.</span>
+        </div>
+
+        <div class="colophon-actions">
+          <a class="btn btn-primary" href="https://www.instagram.com/ferit22901/">
+            Lisans için iletişime geç
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+          <a class="colophon-link" href="gizlilik.html">Gizlilik ve KVKK</a>
+        </div>
+
+        <p class="colophon-fine">Lisans anahtarı yalnızca biçim denetiminden geçer; erişim
+        denetimi sunucu parolasıyla yapılır. Site telemetri toplamaz.</p>
       </div>
 
       <dl class="colophon-list">
         <div class="colophon-row"><dt>Geliştirici</dt><dd>ferit22901</dd></div>
-        <div class="colophon-row"><dt>Instagram</dt><dd><a href="https://www.instagram.com/ferit22901/">@ferit22901</a></dd></div>
-        <div class="colophon-row"><dt>Depo</dt><dd><a href="https://github.com/Memati8383/erlik">github.com/Memati8383/erlik</a></dd></div>
-        <div class="colophon-row"><dt>Sürümler</dt><dd><a href="https://github.com/Memati8383/erlik/releases">Releases</a></dd></div>
-        <div class="colophon-row"><dt>Sürüm</dt><dd>1.0.0</dd></div>
-        <div class="colophon-row"><dt>Motor</dt><dd>erlik — Go C2 + Kotlin ajan</dd></div>
+        <div class="colophon-row"><dt>İletişim</dt><dd><a href="https://www.instagram.com/ferit22901/">Instagram · @ferit22901</a></dd></div>
+        <div class="colophon-row"><dt>Sürüm</dt><dd>1.0.0 · Windows x64</dd></div>
+        <div class="colophon-row"><dt>İndirme</dt><dd><a href="https://github.com/Memati8383/erlik/releases/latest">ERLIK-1.0.0.exe</a></dd></div>
+        <div class="colophon-row"><dt>Motor</dt><dd>erlik — Go yönetim sunucusu + Kotlin ajan</dd></div>
         <div class="colophon-row"><dt>Arayüz</dt><dd>cobalt — Dear ImGui + DirectX 11</dd></div>
+        <div class="colophon-row colophon-row--hash"><dt>SHA-256</dt><dd><code>140142664224c4707e703cc4d299ea9d675410b1ad1411ecc3dcc1f4ffcc30e5</code></dd></div>
+        <div class="colophon-row"><dt>Depo</dt><dd><a href="https://github.com/Memati8383/erlik">github.com/Memati8383/erlik</a></dd></div>
       </dl>
     </div>
 
@@ -1108,12 +1109,35 @@ flowchart LR
   <div class="wrap">
     <div>ERLİK © 2026 · Win32 + D3D11 + Dear ImGui 1.91.9b · v1.0.0</div>
     <div><a href="https://github.com/Memati8383/erlik">GitHub</a> · <a href="https://github.com/Memati8383/erlik/releases">Releases</a> · <a href="https://github.com/Memati8383/erlik/blob/main/LICENSE">LICENSE</a></div>
+    <div><a href="gizlilik.html">Gizlilik</a> · <a href="gizlilik.html#kvkk">KVKK</a> · <a href="kullanim-kosullari.html">Kullanım koşulları</a> · <a href="#lisans">Lisans</a></div>
   </div>
 </footer>
 
 <button class="to-top" type="button" aria-label="Sayfanın başına dön" hidden>
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
 </button>
+
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-labelledby="cmdk-title" hidden>
+  <div class="cmdk-backdrop" data-cmdk-close></div>
+  <div class="cmdk-panel">
+    <h2 class="cmdk-sr" id="cmdk-title">Belgede ara</h2>
+    <div class="cmdk-field">
+      <svg class="cmdk-glass" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input class="cmdk-input" id="cmdk-input" type="text" placeholder="Bölüm, komut veya soru ara…" aria-label="Bölüm, komut veya soru ara" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-autocomplete="list" aria-describedby="cmdk-count">
+      <button class="cmdk-close" type="button" data-cmdk-close aria-label="Aramayı kapat">Esc</button>
+    </div>
+    <div class="cmdk-bar">
+      <span id="cmdk-count" role="status" aria-live="polite">Bölümler ve komutlar</span>
+      <span class="cmdk-keys" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> gez <kbd>↵</kbd> aç</span>
+    </div>
+    <ul class="cmdk-list" id="cmdk-list" role="listbox" aria-label="Arama sonuçları"></ul>
+    <p class="cmdk-empty" id="cmdk-empty" hidden>Sonuç yok. Başka bir sözcük dene veya bir komut adı yaz.</p>
+    <div class="cmdk-foot">
+      <span>ERLİK · belge dizini</span>
+      <span><kbd>Ctrl</kbd>+<kbd>K</kbd> ile aç · <kbd>Esc</kbd> ile kapat</span>
+    </div>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme" hidden>
   <button class="lightbox-close" type="button" aria-label="Kapat">
@@ -1122,7 +1146,8 @@ flowchart LR
   <img alt="">
 </div>
 
-<script src="film.js?v=3" defer></script>
-<script src="main.js?v=23"></script>
+<script src="search.js?v=5" defer></script>
+<script src="film.js?v=4" defer></script>
+<script src="main.js?v=25"></script>
 </body>
 </html>

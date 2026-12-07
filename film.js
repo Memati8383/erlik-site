@@ -9,11 +9,40 @@
 (function () {
   "use strict";
 
-  /* Kapaktaki döngü, hareket azaltma tercihine saygı duyar. */
+  /* Kapaktaki döngü, hareket azaltma tercihine saygı duyar. Döngü sesli
+     değildir; kullanıcı isterse düğmeyle durdurup yeniden başlatabilir. */
   var heroVideo = document.querySelector("[data-hero-video]");
-  if (heroVideo && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroVideo.removeAttribute("autoplay");
-    heroVideo.pause();
+  var heroToggle = document.querySelector("[data-hero-toggle]");
+  var heroToggleLabel = heroToggle ? heroToggle.querySelector(".hero-toggle__label") : null;
+
+  function syncHeroToggle() {
+    if (!heroVideo || !heroToggle) return;
+    var paused = heroVideo.paused;
+    heroToggle.setAttribute("aria-pressed", paused ? "true" : "false");
+    heroToggle.setAttribute("aria-label", paused ? "Arka plan döngüsünü oynat" : "Arka plan döngüsünü duraklat");
+    if (heroToggleLabel) heroToggleLabel.textContent = paused ? "Oynat" : "Duraklat";
+  }
+
+  if (heroVideo) {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroVideo.removeAttribute("autoplay");
+      heroVideo.pause();
+    }
+
+    if (heroToggle) {
+      heroToggle.addEventListener("click", function () {
+        if (heroVideo.paused) {
+          var started = heroVideo.play();
+          if (started && typeof started.catch === "function") started.catch(function () {});
+        } else {
+          heroVideo.pause();
+        }
+      });
+    }
+
+    heroVideo.addEventListener("play", syncHeroToggle);
+    heroVideo.addEventListener("pause", syncHeroToggle);
+    syncHeroToggle();
   }
 
   var reel = document.querySelector("[data-reel]");
@@ -60,6 +89,47 @@
   var rateIndex = 0;
   var idleTimer = 0;
   var lastStore = -1;
+
+  /* ---------- altyazı ---------- */
+
+  var ccBtn = reel.querySelector("[data-reel-cc]");
+  var capBox = reel.querySelector("[data-reel-captions]");
+  var textTrack = video.textTracks && video.textTracks.length ? video.textTracks[0] : null;
+  var captionsOn = false;
+
+  function renderCaption() {
+    if (!capBox) return;
+    var cue = textTrack && textTrack.activeCues && textTrack.activeCues.length
+      ? textTrack.activeCues[0]
+      : null;
+    var text = captionsOn && cue ? cue.text : "";
+    capBox.textContent = text;
+    capBox.hidden = !text;
+  }
+
+  function setCaptions(on) {
+    captionsOn = on;
+    if (ccBtn) {
+      ccBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      ccBtn.setAttribute("aria-label", on ? "Altyazıyı kapat" : "Altyazıyı aç");
+    }
+    renderCaption();
+  }
+
+  if (textTrack) {
+    /* Tarayıcı denetimleri kapalı; cue'ları kendi katmanımızda çiziyoruz.
+       "hidden" modu cuechange olayını yine de üretir. */
+    textTrack.mode = "hidden";
+    textTrack.addEventListener("cuechange", renderCaption);
+  } else if (ccBtn) {
+    ccBtn.hidden = true;
+  }
+
+  if (ccBtn && textTrack) {
+    ccBtn.addEventListener("click", function () {
+      setCaptions(!captionsOn);
+    });
+  }
 
   function fmt(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
@@ -396,6 +466,10 @@
       case "m":
       case "M":
         if (muteBtn) muteBtn.click();
+        break;
+      case "c":
+      case "C":
+        if (ccBtn) ccBtn.click();
         break;
       case "f":
       case "F":

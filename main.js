@@ -1,251 +1,9 @@
-/* ERLIK sitesi — mermaid, içindekiler vurgusu, ekran görüntüsü büyütme, mobil menü */
+/* ERLIK sitesi — içindekiler vurgusu, ekran görüntüsü büyütme, mobil menü */
 
 (function () {
   "use strict";
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---------- mermaid (tembel yükleme) ---------- */
-  /* 3.4 MB'lık mermaid paketi ilk boyamayı geciktirmesin: yalnızca ilk
-     diyagram görüş alanına yaklaşınca indirilip çalıştırılır. */
-  var mermaidStarted = false;
-
-  function mermaidFallback() {
-    document.querySelectorAll(".mermaid").forEach(function (el) {
-      el.style.fontFamily = "var(--mono)";
-      el.style.fontSize = "12px";
-      el.style.whiteSpace = "pre";
-      el.style.justifyContent = "flex-start";
-    });
-  }
-
-  /* diyagram paleti temaya bağlı: kâğıt ve mürekkep ters çevrilir */
-  var MERMAID_THEMES = {
-    light: {
-      background: "#f2f4ee",
-      primaryColor: "#f2f4ee",
-      primaryTextColor: "#161a17",
-      primaryBorderColor: "#6f7a70",
-      secondaryColor: "#dfe2da",
-      tertiaryColor: "#e9ebe5",
-      lineColor: "#47514a",
-      textColor: "#161a17",
-      mainBkg: "#f2f4ee",
-      nodeBorder: "#6f7a70",
-      clusterBkg: "#e9ebe5",
-      clusterBorder: "#a9b2a6",
-      titleColor: "#161a17",
-      edgeLabelBackground: "#e9ebe5",
-      actorBkg: "#f2f4ee",
-      actorBorder: "#6f7a70",
-      actorTextColor: "#161a17",
-      signalColor: "#47514a",
-      signalTextColor: "#161a17",
-      labelBoxBkgColor: "#f2f4ee",
-      labelBoxBorderColor: "#6f7a70",
-      loopTextColor: "#161a17",
-      noteBkgColor: "#f4eeda",
-      noteBorderColor: "#7a5200",
-      noteTextColor: "#2a2413",
-      fontSize: "14px"
-    },
-    dark: {
-      background: "#1a1e1a",
-      primaryColor: "#1a1e1a",
-      primaryTextColor: "#e7eae2",
-      primaryBorderColor: "#5b6559",
-      secondaryColor: "#22261f",
-      tertiaryColor: "#141715",
-      lineColor: "#8b958a",
-      textColor: "#e7eae2",
-      mainBkg: "#1a1e1a",
-      nodeBorder: "#5b6559",
-      clusterBkg: "#141715",
-      clusterBorder: "#3c443b",
-      titleColor: "#e7eae2",
-      edgeLabelBackground: "#141715",
-      actorBkg: "#1a1e1a",
-      actorBorder: "#5b6559",
-      actorTextColor: "#e7eae2",
-      signalColor: "#8b958a",
-      signalTextColor: "#e7eae2",
-      labelBoxBkgColor: "#1a1e1a",
-      labelBoxBorderColor: "#5b6559",
-      loopTextColor: "#e7eae2",
-      noteBkgColor: "#2a2413",
-      noteBorderColor: "#8a6420",
-      noteTextColor: "#efe6cf",
-      fontSize: "14px"
-    }
-  };
-
-  function currentPalette() {
-    return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-  }
-
-  function mermaidPalette() {
-    return MERMAID_THEMES[currentPalette()];
-  }
-
-  function markPalette(list, key) {
-    var palette = key || currentPalette();
-    Array.prototype.forEach.call(list, function (el) {
-      el.setAttribute("data-palette", palette);
-    });
-  }
-
-  function initMermaid() {
-    if (mermaidStarted || !window.mermaid) return;
-    mermaidStarted = true;
-
-    /* tema değişince yeniden çizebilmek için kaynağı sakla */
-    document.querySelectorAll(".mermaid").forEach(function (el) {
-      if (!el.getAttribute("data-graph")) el.setAttribute("data-graph", el.textContent);
-    });
-
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: "base",
-      fontFamily: '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif',
-      themeVariables: mermaidPalette(),
-      flowchart: { curve: "basis", padding: 14, useMaxWidth: true },
-      sequence: { useMaxWidth: true, mirrorActors: false, wrap: true },
-      securityLevel: "strict"
-    });
-
-    /* Yazı tipi yüklenmeden çizersek düğüm genişlikleri yanlış hesaplanıp
-       etiketler kırpılıyor; önce fontların hazır olmasını bekle. */
-    var fontsReady = document.fonts && document.fonts.ready
-      ? document.fonts.ready
-      : Promise.resolve();
-
-    fontsReady
-      .then(function () {
-        return mermaid.run({ querySelector: ".mermaid" });
-      })
-      .then(function () {
-        markPalette(document.querySelectorAll(".mermaid"));
-        /* Diyagramlar yüksekliği değiştirdiği için çapa hedefi kaymış olabilir. */
-        scheduleHashCorrection();
-        syncScrollableRegions();
-      })
-      .catch(function (err) {
-        console.error("mermaid:", err);
-        mermaidFallback();
-      });
-  }
-
-  function loadMermaid() {
-    if (window.mermaid) return initMermaid();
-
-    var script = document.createElement("script");
-    script.src = "assets/vendor/mermaid.min.js";
-    script.async = true;
-    script.onload = initMermaid;
-    script.onerror = mermaidFallback;
-    document.head.appendChild(script);
-  }
-
-  /* tema değişti: diyagramlar eski paletle kaldı. Altı diyagramı birden yeniden
-     çizmek bu belgede ana iş parçacığını yüzlerce milisaniye tuttuğu için tema
-     geçişi takılıyordu. Artık yalnızca görüş alanına yakın olanlar hemen, kalanlar
-     görünür hâle geldikçe çizilir. */
-
-  var mermaidPainting = false;
-  var mermaidScrollQueued = 0;
-
-  function diagramsNeedingPaint() {
-    var palette = currentPalette();
-    return Array.prototype.filter.call(document.querySelectorAll(".mermaid"), function (el) {
-      return el.getAttribute("data-palette") !== palette;
-    });
-  }
-
-  function nearViewport(el) {
-    var r = el.getBoundingClientRect();
-    return r.bottom > -400 && r.top < window.innerHeight + 400;
-  }
-
-  function paintDiagrams(list) {
-    if (!window.mermaid || !list.length || mermaidPainting) return;
-
-    /* çizim sürerken tema değişirse işaret yanlış paleti göstermesin */
-    var palette = currentPalette();
-    mermaidPainting = true;
-
-    list.forEach(function (el) {
-      var source = el.getAttribute("data-graph");
-      if (!source) return;
-      el.classList.add("mermaid-repaint");
-      el.removeAttribute("data-processed");
-      el.textContent = source;
-    });
-
-    mermaid.initialize({
-      startOnLoad: false,
-      theme: "base",
-      fontFamily: '"IBM Plex Sans", "Segoe UI", system-ui, sans-serif',
-      themeVariables: MERMAID_THEMES[palette]
-    });
-
-    mermaid
-      .run({ querySelector: ".mermaid-repaint" })
-      .then(function () {
-        markPalette(list, palette);
-        syncScrollableRegions();
-      })
-      .catch(function (err) {
-        console.error("mermaid:", err);
-        mermaidFallback();
-      })
-      .then(function () {
-        list.forEach(function (el) { el.classList.remove("mermaid-repaint"); });
-        mermaidPainting = false;
-      });
-  }
-
-  function repaintVisibleDiagrams() {
-    if (!mermaidStarted || !window.mermaid || mermaidPainting) return;
-    var near = diagramsNeedingPaint().filter(nearViewport);
-    if (near.length) paintDiagrams(near);
-  }
-
-  document.addEventListener("themechange", function () {
-    /* önce temanın boyanmasını bekle, sonra elden geldiğince az diyagram çiz */
-    window.requestAnimationFrame(function () {
-      window.setTimeout(repaintVisibleDiagrams, 0);
-    });
-  });
-
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (!mermaidStarted || !window.mermaid || mermaidScrollQueued) return;
-      mermaidScrollQueued = window.requestAnimationFrame(function () {
-        mermaidScrollQueued = 0;
-        repaintVisibleDiagrams();
-      });
-    },
-    { passive: true }
-  );
-
-  var diagrams = document.querySelectorAll(".diagram");
-
-  if (diagrams.length && "IntersectionObserver" in window) {
-    var diagramObserver = new IntersectionObserver(
-      function (entries) {
-        if (entries.some(function (e) { return e.isIntersecting; })) {
-          diagramObserver.disconnect();
-          loadMermaid();
-        }
-      },
-      { rootMargin: "300px 0px" }
-    );
-
-    diagrams.forEach(function (el) { diagramObserver.observe(el); });
-  } else if (diagrams.length) {
-    loadMermaid();
-  }
 
   /* ---------- içindekiler: aktif başlık ---------- */
   var tocLinks = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
@@ -629,7 +387,7 @@
     target.scrollIntoView({ behavior: "auto", block: "start" });
   }
 
-  /* Yumuşak kaydırma sürerken mermaid yüksekliği değişirse hedef kayar;
+  /* Yumuşak kaydırma sürerken görsel yüksekliği değişirse hedef kayar;
      kaydırma bittikten sonra konumu bir kez düzelt. */
   var hashCorrectionTimer = 0;
 
@@ -1333,6 +1091,75 @@
   }
 
   setupModuleLamps();
+
+  /* ---------- beyan: kaydırmayla mürekkeplenen başlık ----------
+     21st.dev "Scroll Fill Headline" (Sajad, MIT) fikri: satırlar kaydırdıkça
+     soldan sağa mürekkebe dönüyor. Dolum yalnızca CSS değişkenine yazılır;
+     boyama background-clip ile CSS'te kalır. Bölüm görüş alanına yaklaşmadan
+     ölçüm yapılmaz. */
+
+  function setupStatement() {
+    var section = document.getElementById("beyan");
+    if (!section) return;
+
+    var copy = section.querySelector("[data-statement]");
+    var lines = copy ? Array.prototype.slice.call(copy.querySelectorAll(".statement-line")) : [];
+    var meter = section.querySelector("[data-statement-meter]");
+    var card = section.querySelector(".statement-card");
+    if (!copy || !lines.length) return;
+
+    function clamp01(value) {
+      return value < 0 ? 0 : value > 1 ? 1 : value;
+    }
+
+    function paint() {
+      var vh = window.innerHeight || 800;
+      var top = copy.getBoundingClientRect().top;
+      /* başlık ekranın %90'ındayken başla, %44'üne gelince tamamla */
+      var p = clamp01((vh * 0.9 - top) / (vh * 0.46));
+
+      for (var i = 0; i < lines.length; i++) {
+        var fill = clamp01((p - i * 0.12) / 0.72);
+        lines[i].style.setProperty("--fill", fill.toFixed(4));
+      }
+
+      if (meter) meter.style.transform = "scaleX(" + p.toFixed(4) + ")";
+      if (card) card.style.setProperty("--drift", ((0.5 - p) * 22).toFixed(1) + "px");
+    }
+
+    if (reduceMotion) {
+      lines.forEach(function (line) { line.style.setProperty("--fill", "1"); });
+      if (meter) meter.style.transform = "scaleX(1)";
+      return;
+    }
+
+    var frame = 0;
+    var near = true;
+
+    function schedule() {
+      if (!near || frame) return;
+      frame = window.requestAnimationFrame(function () {
+        frame = 0;
+        paint();
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(
+        function (entries) {
+          near = entries[0].isIntersecting;
+          if (near) schedule();
+        },
+        { rootMargin: "30% 0px" }
+      ).observe(section);
+    }
+
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+  }
+
+  setupStatement();
 
   /* ---------- terminal plakalarında kopyalama ---------- */
 
