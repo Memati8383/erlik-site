@@ -2040,7 +2040,7 @@ body.lb-open { overflow: hidden; }
       animation-range: cover 2% cover 22%;
     }
 
-    .diagram {
+    .diagram-art-set {
       animation: diagram-ink 1ms linear both;
       animation-timeline: view();
       animation-range: cover 4% cover 26%;
@@ -2178,7 +2178,7 @@ body.lb-open { overflow: hidden; }
   .hero { padding: 0; max-width: none; }
   a { color: #111; text-decoration: underline; }
   pre { border: 1px solid #111; background: #fff; color: #111; }
-  .section-head::before, .diagram, .hero .eyebrow, .hero h1, .lede, .hero-actions, .spec, .hero-shot {
+  .section-head::before, .diagram, .diagram-art-set, .hero .eyebrow, .hero h1, .lede, .hero-actions, .spec, .hero-shot {
     animation: none !important;
     opacity: 1 !important;
     translate: none !important;

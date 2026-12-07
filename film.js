@@ -111,7 +111,7 @@
     captionsOn = on;
     if (ccBtn) {
       ccBtn.setAttribute("aria-pressed", on ? "true" : "false");
-      ccBtn.setAttribute("aria-label", on ? "Altyazıyı kapat" : "Altyazıyı aç");
+      ccBtn.setAttribute("aria-label", on ? "CC altyazıyı kapat" : "CC altyazıyı aç");
     }
     renderCaption();
   }
