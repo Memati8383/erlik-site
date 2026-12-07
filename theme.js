@@ -19,7 +19,7 @@
   }
 
   function apply(theme, persist) {
-    var themeColor = theme === "dark" ? "#141715" : "#e9ebe5";
+    var themeColor = theme === "dark" ? "#0a0f17" : "#e9ebe5";
     var meta = document.querySelector('meta[name="theme-color"]');
 
     /* tema değişimi tek karede olsun: geçişler bu sırada kapatılır */

@@ -61,45 +61,46 @@
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* koyu tema: aynı dosya, ters çevrilmiş kâğıt. Kâğıt mürekkebe, mürekkep kâğıda
-   döner; plakalar ve kod blokları yine sayfadan daha koyu kalır. */
+/* koyu tema: kâğıt değil gece gökyüzü. Zemin laciverte kayar, noktalı kâğıdın
+   yerini takımyıldız alır (canvas main.js'te); plakalar ve kod blokları yine
+   sayfadan daha koyu kalır. */
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --paper: #141715;
-  --sheet: #1a1e1a;
-  --sink: #21251f;
-  --ink: #e7eae2;
-  --ink-2: #b6bdb3;
-  --ink-3: #9aa298;
+  --paper: #0a0f17;
+  --sheet: #0e1621;
+  --sink: #131d2b;
+  --ink: #e9eef7;
+  --ink-2: #b9c4d4;
+  --ink-3: #94a1b4;
 
-  --rule: #2e342d;
-  --rule-2: #414841;
-  --statement-ghost: #6a756a;
+  --rule: #223044;
+  --rule-2: #33445c;
+  --statement-ghost: #4a5a73;
 
-  --grid-minor: rgba(231, 234, 226, 0.13);
-  --grid-major: rgba(231, 234, 226, 0.22);
-  --grain-opacity: 0.2;
+  --grid-minor: rgba(200, 215, 240, 0.1);
+  --grid-major: rgba(200, 215, 240, 0.18);
+  --grain-opacity: 0.14;
   --grain-blend: screen;
 
-  --stamp: #8fa9ff;
-  --stamp-soft: rgba(143, 169, 255, 0.12);
-  --lamp: rgba(143, 169, 255, 0.2);
-  --stamp-ink: #10130f;
+  --stamp: #93acff;
+  --stamp-soft: rgba(147, 172, 255, 0.12);
+  --lamp: rgba(147, 172, 255, 0.22);
+  --stamp-ink: #081018;
   --danger: #ff9a86;
   --warn: #e3b766;
   --warn-soft: rgba(227, 183, 102, 0.1);
   --danger-soft: rgba(255, 154, 134, 0.1);
-  --select: rgba(143, 169, 255, 0.2);
+  --select: rgba(147, 172, 255, 0.24);
 
-  --term: #0b0e0c;
+  --term: #070b11;
   --term-ink: #e7ebdf;
   --term-dim: #a6b0a3;
   --term-edge: #000000;
 
-  --code-bg: rgba(231, 234, 226, 0.07);
-  --shadow-ink: rgba(0, 0, 0, 0.5);
+  --code-bg: rgba(200, 215, 240, 0.07);
+  --shadow-ink: rgba(0, 0, 0, 0.55);
 }
 
 /* tema değişimi tek karede: yalnızca geçişi olan birkaç bileşen susturulur.
@@ -180,6 +181,20 @@ body {
   height: 100%;
   display: block;
 }
+
+/* gece: noktalı kâğıt ve nokta ızgarası kapanır, yerini takımyıldız canvas'ı alır */
+:root[data-theme="dark"] .page-texture { background-image: none; }
+:root[data-theme="dark"] .page-dots { display: none; }
+
+.night-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+
+:root[data-theme="dark"] .night-sky { display: block; }
 
 @media print {
   .page-texture { display: none; }
@@ -714,6 +729,10 @@ kbd {
 
 .btn-primary { background: var(--ink); color: var(--paper); }
 .btn-primary:hover { background: var(--stamp); border-color: var(--stamp); color: var(--stamp-ink); }
+
+/* gece: birincil düğme parlak beyaz plaka olmasın, mühür mavisi kalsın */
+:root[data-theme="dark"] .btn-primary { background: var(--stamp); color: var(--stamp-ink); }
+:root[data-theme="dark"] .btn-primary:hover { background: transparent; color: var(--stamp); }
 
 /* ---------- kapak ---------- */
 

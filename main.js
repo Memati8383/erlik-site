@@ -893,6 +893,10 @@
     var lastAt = 0;
     var energy = 0;
 
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
     function readInk() {
       var value = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
       var match = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(value);
@@ -1035,6 +1039,8 @@
     }
 
     function schedule() {
+      /* koyu temada noktalı kâğıt yok: kare harcamayalım */
+      if (isDark()) return;
       if (!frame) frame = window.requestAnimationFrame(loop);
     }
 
@@ -1069,10 +1075,12 @@
       schedule();
     }
 
-    build();
-    ink = readInk();
-    draw();
-    layer.classList.add("is-live");
+    if (!isDark()) {
+      build();
+      ink = readInk();
+      draw();
+      layer.classList.add("is-live");
+    }
 
     if (reduceMotion) return;
 
@@ -1083,6 +1091,19 @@
 
     document.addEventListener("themechange", function () {
       ink = readInk();
+      if (isDark()) {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        energy = 0;
+        ring = null;
+        ctx.clearRect(0, 0, w, h);
+        layer.classList.remove("is-live");
+        return;
+      }
+      build();
+      layer.classList.add("is-live");
       draw();
     });
 
@@ -1090,6 +1111,7 @@
     window.addEventListener("resize", function () {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(function () {
+        if (isDark()) return;
         build();
         draw();
       }, 180);
@@ -1097,6 +1119,306 @@
   }
 
   setupDotPaper();
+
+  /* ---------- gece takımyıldızı ----------
+     Koyu temada noktalı kâğıt yerini gökyüzüne bırakır: seyrek yıldızlar ve
+     aralarında çok soluk bağlantı çizgileri. İmleç yaklaşınca yıldızlar hafifçe
+     ona çekilir, imleçten yakın yıldızlara çizgi uzanır; panelin düğüm/bağlantı
+     mantığının arka plandaki karşılığı. Yalnızca koyu temada çalışır, sekme
+     arkada kalınca durur, reduced-motion açıksa tek kare çizilir. */
+
+  function setupNightSky() {
+    var layer = document.querySelector(".page-texture");
+    if (!layer) return;
+
+    var canvas = document.createElement("canvas");
+    canvas.className = "night-sky";
+    canvas.setAttribute("aria-hidden", "true");
+    layer.appendChild(canvas);
+
+    var ctx = canvas.getContext ? canvas.getContext("2d") : null;
+    if (!ctx) return;
+
+    var TAU = Math.PI * 2;
+    var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    var w = 0;
+    var h = 0;
+    var dpr = 1;
+    var stars = [];
+    var pointer = { x: -9999, y: -9999, on: false };
+    var frame = 0;
+    var active = false;
+    var lastPaint = 0;
+    var clock = 0;
+
+    function isDark() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function rand(min, max) {
+      return min + Math.random() * (max - min);
+    }
+
+    function seed() {
+      var narrow = w < 760;
+      var count = Math.max(narrow ? 22 : 30, Math.min(92, Math.round((w * h) / (narrow ? 27000 : 17500))));
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        var x = Math.random() * w;
+        var y = Math.random() * h;
+        stars.push({
+          hx: x,
+          hy: y,
+          x: x,
+          y: y,
+          ox: 0,
+          oy: 0,
+          r: rand(0.6, 1.7),
+          vx: rand(-0.045, 0.045),
+          vy: rand(-0.04, 0.04),
+          phase: Math.random() * TAU,
+          speed: rand(0.25, 0.85),
+          accent: Math.random() < 0.14,
+          boost: 0
+        });
+      }
+    }
+
+    function size() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      /* yıldızlar 1–2 px: telefonda 1.5x yeter, tam çözünürlük kompozisyonu pahalı */
+      dpr = Math.min(window.devicePixelRatio || 1, w < 760 ? 1.5 : 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      seed();
+    }
+
+    function paint(dt) {
+      ctx.clearRect(0, 0, w, h);
+      clock += dt;
+
+      var narrow = w < 760;
+      var link = narrow ? 118 : 160;
+      var link2 = link * link;
+      var reach = narrow ? 150 : 200;
+      var reach2 = reach * reach;
+      var pointerReach = narrow ? 140 : 190;
+      var pointerReach2 = pointerReach * pointerReach;
+      var t = clock / 1000;
+      var pointerOn = pointer.on && dt > 0 && !reduceQuery.matches;
+      var i;
+      var j;
+
+      for (i = 0; i < stars.length; i++) {
+        var a = stars[i];
+
+        if (dt > 0) {
+          a.hx += a.vx * dt * 0.06;
+          a.hy += a.vy * dt * 0.06;
+          if (a.hx < -8) a.hx = w + 8;
+          if (a.hx > w + 8) a.hx = -8;
+          if (a.hy < -8) a.hy = h + 8;
+          if (a.hy > h + 8) a.hy = -8;
+        }
+
+        var tx = 0;
+        var ty = 0;
+        var boost = 0;
+
+        if (pointerOn) {
+          var dx = pointer.x - a.hx;
+          var dy = pointer.y - a.hy;
+          var dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          if (dist < reach) {
+            var falloff = 1 - dist / reach;
+            var pull = falloff * falloff * 18;
+            tx = (dx / dist) * pull;
+            ty = (dy / dist) * pull;
+            boost = falloff;
+          }
+        }
+
+        var ease = Math.min(1, dt * 0.011);
+        a.ox += (tx - a.ox) * ease;
+        a.oy += (ty - a.oy) * ease;
+        a.x = a.hx + a.ox;
+        a.y = a.hy + a.oy;
+        a.boost = boost;
+      }
+
+      /* bağlantılar önce: yıldızlar çizgilerin üstünde kalsın */
+      for (i = 0; i < stars.length; i++) {
+        a = stars[i];
+        for (j = i + 1; j < stars.length; j++) {
+          var b = stars[j];
+          var lx = a.x - b.x;
+          var ly = a.y - b.y;
+          var l2 = lx * lx + ly * ly;
+          if (l2 >= link2) continue;
+          ctx.strokeStyle = "rgba(168, 196, 255," + ((1 - l2 / link2) * (narrow ? 0.09 : 0.15)).toFixed(3) + ")";
+          ctx.lineWidth = 0.7;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      for (i = 0; i < stars.length; i++) {
+        a = stars[i];
+        var alpha = 0.24 + 0.2 * (0.5 + 0.5 * Math.sin(t * a.speed + a.phase)) + a.boost * 0.4;
+        if (alpha > 1) alpha = 1;
+        ctx.fillStyle = a.accent
+          ? "rgba(147, 172, 255," + Math.min(1, alpha + 0.12).toFixed(3) + ")"
+          : "rgba(224, 234, 255," + alpha.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r * (1 + a.boost * 0.5), 0, TAU);
+        ctx.fill();
+      }
+
+      /* imlecin kendisi küçük bir düğüm: yakın yıldızlara bağlanır */
+      if (pointerOn) {
+        for (i = 0; i < stars.length; i++) {
+          a = stars[i];
+          var px = a.x - pointer.x;
+          var py = a.y - pointer.y;
+          var pd = Math.sqrt(px * px + py * py);
+          if (pd >= pointerReach) continue;
+          ctx.strokeStyle = "rgba(196, 214, 255," + ((1 - pd / pointerReach) * 0.42).toFixed(3) + ")";
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(pointer.x, pointer.y);
+          ctx.lineTo(a.x, a.y);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = "rgba(147, 172, 255, 0.16)";
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 11, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = "rgba(214, 228, 255, 0.9)";
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 2.2, 0, TAU);
+        ctx.fill();
+      }
+    }
+
+    /* yıldızlar çok yavaş süzülüyor: telefonda boşta 15, imleç varken 30 kare;
+       masaüstünde 30 kare yeter. Pil boşa gitmesin. */
+    function loop(now) {
+      frame = 0;
+      if (!active) return;
+      if (!lastPaint) lastPaint = now;
+      var gap = now - lastPaint;
+      var target = pointer.on || w >= 760 ? 32 : 66;
+      if (gap < target) {
+        frame = window.requestAnimationFrame(loop);
+        return;
+      }
+      lastPaint = now;
+      paint(Math.min(50, gap));
+      frame = window.requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (active) return;
+      active = true;
+      size();
+      lastPaint = 0;
+      if (reduceQuery.matches) {
+        paint(0);
+        return;
+      }
+      frame = window.requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      active = false;
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
+      ctx.clearRect(0, 0, w, h);
+    }
+
+    function sync() {
+      if (isDark()) start();
+      else stop();
+    }
+
+    window.addEventListener(
+      "pointermove",
+      function (event) {
+        if (event.pointerType === "touch") return;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.on = true;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener(
+      "pointerdown",
+      function (event) {
+        if (event.pointerType === "touch") return;
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.on = true;
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mouseleave", function () {
+      pointer.on = false;
+    });
+
+    document.addEventListener("visibilitychange", function () {
+      if (!active) return;
+      if (document.hidden) {
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+      } else if (!reduceQuery.matches) {
+        lastPaint = 0;
+        frame = window.requestAnimationFrame(loop);
+      }
+    });
+
+    var resizeTimer = 0;
+    window.addEventListener("resize", function () {
+      if (!active) return;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(function () {
+        size();
+        if (reduceQuery.matches) paint(0);
+      }, 150);
+    });
+
+    if (reduceQuery.addEventListener) {
+      reduceQuery.addEventListener("change", function () {
+        if (!active) return;
+        if (frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        }
+        if (reduceQuery.matches) {
+          paint(0);
+        } else {
+          lastPaint = 0;
+          frame = window.requestAnimationFrame(loop);
+        }
+      });
+    }
+
+    document.addEventListener("themechange", sync);
+    sync();
+  }
+
+  setupNightSky();
 
   /* ---------- modül kartlarında imleç lambası ----------
      21st.dev "Feature Section with hover effects" (Manu Arora, MIT) fikri:
