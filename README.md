@@ -10,14 +10,14 @@
 </p>
 
 <p align="center">
-  <img alt="GitHub Pages" src="https://img.shields.io/badge/GitHub%20Pages-haz%C4%B1r-1F6FEB?style=for-the-badge&logo=githubpages&logoColor=white">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare%20Workers-haz%C4%B1r-F38020?style=for-the-badge&logo=cloudflare&logoColor=white">
   <img alt="Bağımlılık" src="https://img.shields.io/badge/Ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok-2ea44f?style=for-the-badge">
   <img alt="Derleme adımı" src="https://img.shields.io/badge/Derleme-yok-6E7681?style=for-the-badge">
   <img alt="Yazı tipleri" src="https://img.shields.io/badge/Yaz%C4%B1%20tipleri-yerel%20woff2-8957E5?style=for-the-badge">
 </p>
 
 <p align="center">
-  <a href="https://memati8383.github.io/erlik-site/"><strong>Canlı site →</strong></a>
+  <a href="https://erlik-panel.erlik-menu.workers.dev/"><strong>Canlı site →</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Memati8383/erlik">Panel deposu</a>
 </p>
@@ -28,7 +28,7 @@
   </a>
   <br>
   <sub><b>Tanıtım filmi posteri</b> · tamamı <a href="assets/media/erlik-tanitim.mp4">01:04 · 5,0 MB</a> ·
-  sitede gömülü oynatıcı: <a href="https://memati8383.github.io/erlik-site/#tanitim">#tanitim</a></sub>
+  sitede gömülü oynatıcı: <a href="https://erlik-panel.erlik-menu.workers.dev/#tanitim">#tanitim</a></sub>
 </p>
 
 ---
@@ -115,8 +115,8 @@ erlik-site/
 ├─ film.js             tanıtım filmi oynatıcısı, altyazı, sahne şeridi
 ├─ theme.js            açık/koyu tema uygulama, localStorage, anahtar    (~3.1 KB)
 ├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi        (~8.7 KB)
-├─ _headers            Cloudflare için CSP ve güvenlik başlıkları
 ├─ robots.txt · sitemap.xml · .nojekyll
+├─ .well-known/security.txt  güvenlik iletişim bilgisi
 └─ assets/
    ├─ erlik-mark.png · og-cover.jpg
    ├─ fonts.css        @font-face tanımları
@@ -128,7 +128,7 @@ erlik-site/
 
 Dış istek yoktur: yazı tipleri, şemalar ve görseller aynı depodan gelir.
 `index.html` içinde ayrıca `<meta http-equiv="Content-Security-Policy">` bulunur,
-yani `_headers` desteklemeyen statik sunucularda da politika geçerlidir.
+yani özel HTTP başlığı desteklemeyen statik sunucularda da politika geçerlidir.
 
 ---
 
@@ -153,13 +153,15 @@ dosyayı önbellekten verir.
 
 ## Yayın
 
-Kanonik adres GitHub Pages'tir; bütün `canonical`, `og:url`, JSON-LD, `sitemap.xml`
-ve `robots.txt` kayıtları oraya işaret eder.
+Kanonik adres Cloudflare Workers'tır; bütün `canonical`, `og:url`, JSON-LD,
+`sitemap.xml` ve `robots.txt` kayıtları oraya işaret eder. GitHub Pages aynası
+aynı içeriği yedek olarak sunar; HTTP güvenlik başlıkları yalnızca Cloudflare
+dağıtımında uygulanır.
 
 | Hedef | Kaynak | Not |
 |---|---|---|
-| **GitHub Pages** (kanonik) | Bu depo, `main` dalı kökü | Her push'ta otomatik derlenir. `404.html` bilinmeyen yollar için Pages tarafından sunulur. |
-| **Cloudflare Worker** (ikincil) | [`erlik`](https://github.com/Memati8383/erlik) deposundaki `site/` klasörü | `wrangler.jsonc` → `assets.directory: "site"`, `not_found_handling: "404-page"`. |
+| **Cloudflare Workers** (kanonik) | [`erlik`](https://github.com/Memati8383/erlik) deposundaki `site/` klasörü | `wrangler.jsonc` → `assets.directory: "site"`, `not_found_handling: "404-page"`. Tam CSP, HSTS, `frame-ancestors 'none'` ve diğer başlıklar `_headers` ile uygulanır. |
+| **GitHub Pages** (ayna) | Bu depo, `main` dalı kökü | Her push'ta otomatik derlenir. Pages özel başlık gönderemediği için CSP yalnızca meta etiketiyle sınırlıdır. |
 
 Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akışı:
 
@@ -168,11 +170,13 @@ Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akış
 rsync -a --delete \
   --exclude '.git' \
   --exclude 'README.md' \
+  --exclude '_headers' \
   erlik/site/ erlik-site/
 ```
 
-`_headers` Cloudflare'de başlık olarak uygulanır; GitHub Pages bu dosyayı yok
-sayar, ama aynı politika `index.html` içindeki meta etiketiyle de verilir.
+`_headers` yalnızca Cloudflare dağıtımında bulunur ve bu aynaya kopyalanmaz;
+GitHub Pages onu yok sayar. Aynı politika `index.html` içindeki meta etiketiyle
+de verilir, ancak `frame-ancestors` yalnızca HTTP başlığıyla uygulanabilir.
 
 ---
 
