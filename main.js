@@ -120,23 +120,29 @@
   var lastTrigger = null;
   var inertTargets = [];
 
-  /* Diyalog açıkken arka planı odak ve ekran okuyucu sırasından çıkar. */
+  /* Diyalog açıkken arka planı odak ve ekran okuyucu sırasından çıkar.
+     Kapanırken öğelerin özgün aria-hidden değerleri geri yüklenir; aksi
+     hâlde dekoratif katmanlar (ör. .page-texture) erişilebilirlik
+     ağacına geri döner ve sayfa bölge denetiminde hata verir. */
   function setBackgroundInert(on) {
     if (on) {
       inertTargets = Array.prototype.filter.call(document.body.children, function (el) {
         return el !== box && el.tagName !== "SCRIPT";
+      }).map(function (el) {
+        return { el: el, had: el.hasAttribute("aria-hidden"), value: el.getAttribute("aria-hidden") };
       });
 
-      inertTargets.forEach(function (el) {
-        el.inert = true;
-        el.setAttribute("aria-hidden", "true");
+      inertTargets.forEach(function (item) {
+        item.el.inert = true;
+        item.el.setAttribute("aria-hidden", "true");
       });
       return;
     }
 
-    inertTargets.forEach(function (el) {
-      el.inert = false;
-      el.removeAttribute("aria-hidden");
+    inertTargets.forEach(function (item) {
+      item.el.inert = false;
+      if (item.had) item.el.setAttribute("aria-hidden", item.value);
+      else item.el.removeAttribute("aria-hidden");
     });
     inertTargets = [];
   }
