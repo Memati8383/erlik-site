@@ -75,7 +75,7 @@ kâğıt zemin, mürekkep tipografi, hairline çizgiler ve tek bir mühür rengi
 
 | Belirteç | Değer | Kullanım |
 |---|---|---|
-| `--paper` | `#e9ebe5` | Kâğıt zemini (`dark` temasında `#141715`) |
+| `--paper` | `#e9ebe5` | Kâğıt zemini (`dark` temasında `#0a0f17`) |
 | `--ink` | `#161a17` | Gövde ve başlık mürekkebi |
 | `--ink-2` / `--ink-3` | `#47514a` / `#5a645c` | İkincil metin, mono dipnotlar |
 | `--rule` / `--rule-2` | `#c3c9bf` / `#a9b2a6` | Hairline çizgiler, tablo kenarları |
@@ -91,7 +91,8 @@ görüntülerinin kendisi.
 
 | Öğe | Davranış |
 |---|---|
-| **Noktalı kâğıt** | Arka planda canvas; imleç noktaları iter, altındaki nokta büyür, tıklamada halka bırakır. |
+| **Noktalı kâğıt** | Açık temada arka planda canvas; imleç noktaları iter, altındaki nokta büyür, tıklamada halka bırakır. |
+| **Gece gökyüzü** | Koyu temada nokta ızgarası kapanır; yerini seyrek yıldızlar ve soluk bağlantı çizgileri alır. İmleç yakın yıldızları kendine çeker; boşta 15–30 kare, `reduce` tercihinde tek kare çizilir. |
 | **Halftone imza** | Alt bölümdeki `ERLİK` harfleri mürekkep noktalarından basılır; `İ`'nin noktası mühür mavisidir. |
 | **Modül dizini** | Özellikler 3 sütunlu ızgarada; hover'da imleci izleyen lamba, mühür kenarı ve 2 px kalkma. |
 | **Terminal plakaları** | `build.bat`, derleme çıktısı ve `erlikd` komutları pencere görünümünde: üç nokta, mono başlık, **Kopyala** düğmesi, sonda yanıp sönen blok imleç. |
@@ -105,16 +106,17 @@ görüntülerinin kendisi.
 
 ```text
 erlik-site/
-├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri   (~75 KB)
-├─ gizlilik.html       gizlilik politikası + KVKK aydınlatma metni       (~6.7 KB)
-├─ kullanim-kosullari.html  lisans, etik kullanım, sorumluluk sınırları   (~7.5 KB)
-├─ 404.html            "Bu sayfa dosyada yok" fişi + dither rakam        (~6.9 KB)
-├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı        (~72 KB)
-├─ main.js             arama, tema paleti, TOC, lens, SSS, canvas        (~37 KB)
+├─ index.html          tek sayfa: tüm bölümler, JSON-LD, OG etiketleri
+├─ gizlilik.html       gizlilik politikası + KVKK aydınlatma metni
+├─ kullanim-kosullari.html  lisans, etik kullanım, sorumluluk sınırları
+├─ 404.html            "Bu sayfa dosyada yok" fişi + dither rakam
+├─ style.css           tasarım sistemi: tokenlar, bölümler, baskı
+├─ main.js             arama, tema paleti, TOC, lens, SSS, canvas
 ├─ search.js           sayfa içi arama (klavye kısayolu, başlık indeksi)
 ├─ film.js             tanıtım filmi oynatıcısı, altyazı, sahne şeridi
-├─ theme.js            açık/koyu tema uygulama, localStorage, anahtar    (~3.1 KB)
-├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi        (~8.7 KB)
+├─ theme.js            açık/koyu tema uygulama, localStorage, anahtar
+├─ dither404.js        404 rakamı: Bayer dithering + imleç etkisi
+├─ SECURITY.md         güvenlik açığı bildirim kanalı ve kapsamı
 ├─ robots.txt · sitemap.xml · .nojekyll
 ├─ .well-known/security.txt  güvenlik iletişim bilgisi
 └─ assets/
@@ -145,9 +147,20 @@ python -m http.server 8412
 `file://` ile açmak da çoğu şeyi gösterir; ancak `fetch` ve font `unicode-range`
 davranışı için HTTP üzerinden bakmak daha doğru.
 
-Değişiklikten sonra `style.css`, `main.js`, `search.js`, `film.js`, `theme.js` ve
-`dither404.js` bağlantılarındaki `?v=` sayısını artırın — aksi halde tarayıcı eski
-dosyayı önbellekten verir.
+Değişiklikten sonra varlık bağlantılarındaki `?v=` sayısını artırın — aksi halde
+tarayıcı eski dosyayı önbellekten verir. Tek tek uğraşmak yerine bütün HTML
+dosyalarındaki sayıları bir artıran betik:
+
+```powershell
+Get-ChildItem *.html | ForEach-Object {
+  $p = $_.FullName
+  $s = [IO.File]::ReadAllText($p)
+  $s = [regex]::Replace($s, '\?v=(\d+)', { param($m) '?v=' + ([int]$m.Groups[1].Value + 1) })
+  [IO.File]::WriteAllText($p, $s, (New-Object Text.UTF8Encoding($false)))
+}
+```
+
+Değişmeyen dosyaların sürümü de artar; bu zararsızdır, yalnızca bir kez daha indirilir.
 
 ---
 
@@ -161,7 +174,7 @@ dağıtımında uygulanır.
 | Hedef | Kaynak | Not |
 |---|---|---|
 | **Cloudflare Workers** (kanonik) | [`erlik`](https://github.com/Memati8383/erlik) deposundaki `site/` klasörü | `wrangler.jsonc` → `assets.directory: "site"`, `not_found_handling: "404-page"`. Tam CSP, HSTS, `frame-ancestors 'none'` ve diğer başlıklar `_headers` ile uygulanır. |
-| **GitHub Pages** (ayna) | Bu depo, `main` dalı kökü | Her push'ta otomatik derlenir. Pages özel başlık gönderemediği için CSP yalnızca meta etiketiyle sınırlıdır. |
+| **GitHub Pages** (ayna) | Bu depo, `main` dalı kökü | Her push'ta otomatik yayımlanır. Pages özel başlık gönderemediği için CSP yalnızca meta etiketiyle sınırlıdır. |
 
 Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akışı:
 
@@ -170,6 +183,7 @@ Bu depo, panel deposundaki `site/` klasörünün aynasıdır. Güncelleme akış
 rsync -a --delete \
   --exclude '.git' \
   --exclude 'README.md' \
+  --exclude 'SECURITY.md' \
   --exclude '_headers' \
   erlik/site/ erlik-site/
 ```
@@ -177,6 +191,7 @@ rsync -a --delete \
 `_headers` yalnızca Cloudflare dağıtımında bulunur ve bu aynaya kopyalanmaz;
 GitHub Pages onu yok sayar. Aynı politika `index.html` içindeki meta etiketiyle
 de verilir, ancak `frame-ancestors` yalnızca HTTP başlığıyla uygulanabilir.
+`SECURITY.md` de yalnızca bu depoda yaşar; `--delete` onu silmesin diye dışlanır.
 
 ---
 
@@ -205,5 +220,6 @@ verilen cihazlarda kullanılmak üzere geliştirilmiştir.
 - Geliştirici: **ferit22901**
 - Instagram: [@ferit22901](https://www.instagram.com/ferit22901/)
 - Panel deposu: [Memati8383/erlik](https://github.com/Memati8383/erlik)
+- Güvenlik bildirimi: [`SECURITY.md`](SECURITY.md) · [`.well-known/security.txt`](.well-known/security.txt)
 
 <p align="center"><sub>ERLİK · tanıtım dosyası · Win32 + D3D11 + Dear ImGui 1.91.9b</sub></p>
